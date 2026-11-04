@@ -4,7 +4,9 @@ Manage [Partoska.com](https://www.partoska.com) photo-sharing events from Claude
 
 ## What It Does
 
-- Find, create, and update events: name, dates, and visibility.
+- Find, create, and update events: name, description, dates, and visibility.
+- Join events using invitation links or printed codes.
+- Manage guests by email or domain, including approving matching pending access requests.
 - Browse, preview, upload, and favorite photos.
 - Moderate uploads: approve pending photos, put them on hold, or revoke an approval.
 - Review photos on your behalf: check uploads against your rules, pick favorites, run a privacy check before an event goes public, or find a specific moment.

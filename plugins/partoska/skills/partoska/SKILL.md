@@ -1,10 +1,10 @@
 ---
 name: partoska
-description: Help users manage Partoska.com photo-sharing events through the Partoska MCP server — find and create events, browse/preview/upload/curate photos, review photos on the user's behalf (moderate uploads, pick favorites, privacy-check before going public, find a moment), help hosts during a live event (coverage checks, guest nudges, live moderation), share via invite links, QR codes, and printable cards, and design event assets including photo collages and recap stories. Use when Partoska MCP tools (e.g. event-query, photo-list) are available in the session.
+description: Help users manage Partoska.com photo-sharing events through the Partoska MCP server — find, create and join events, manage trusted guests, browse/preview/upload/curate photos, review photos on the user's behalf (moderate uploads, pick favorites, privacy-check before going public, find a moment), help hosts during a live event (coverage checks, guest nudges, live moderation), share via invite links, QR codes, and printable cards, and design event assets including photo collages and recap stories. Use when Partoska MCP tools (e.g. event-query, photo-list) are available in the session.
 license: MIT
 metadata:
   author: Partoska Laboratory
-  version: "3.0.1"
+  version: "3.1.0"
 ---
 
 # Partoska Skill
@@ -13,6 +13,8 @@ metadata:
 
 - `/partoska` — describe what you want to do; the assistant will pick the right tools
 - `/partoska show me photos from event B-Day`
+- `/partoska join this event using my invitation link`
+- `/partoska add @example.com to the guests for the company party`
 - `/partoska create an event for Saturday's BBQ and give me the QR code`
 - `/partoska make a QR stand for the wedding`
 - `/partoska make a collage from the best photos of the BBQ`
@@ -28,7 +30,7 @@ metadata:
 
 ## What This Skill Does
 
-This skill makes you an expert on [Partoska.com](https://partoska.com) — a photo-sharing service for events — through the Partoska MCP server (`https://api.partoska.com/mcp/v1`). It covers finding and managing events, browsing and curating photos, uploading, moderation, sharing via invite links, QR codes, and printable cards, and designing event assets. You can also look at photos yourself and act for the user — moderating, curating, privacy-checking — and help a host keep a live event's photo collection going.
+This skill makes you an expert on [Partoska.com](https://partoska.com) — a photo-sharing service for events — through the Partoska MCP server (`https://api.partoska.com/mcp/v1`). It covers finding, creating and joining events, managing trusted guests, browsing and curating photos, uploading, moderation, sharing via invite links, QR codes, and printable cards, and designing event assets. You can also look at photos yourself and act for the user — moderating, curating, privacy-checking — and help a host keep a live event's photo collection going.
 
 The tools below are available when Partoska MCP tools (e.g. `event-query`, `photo-list`) are visible in the session. If they are not, tell the user to connect their AI assistant to the Partoska MCP server at `https://api.partoska.com/mcp/v1` — exact steps depend on the assistant, typically an "Add MCP server" or "Connectors" setting.
 
@@ -40,33 +42,49 @@ Tool names below are the canonical Partoska MCP tool names. Different MCP client
 
 ### Discovery
 
-- **`event-query`** — search and list events with rich metadata. Use this as the primary entry point when you need to find an event by name, sort results, limit result count, or inspect event attributes such as admin/favorite/public/moderated state and guest/photo counts. Returns `url` per event — use it to retrieve the invite URL without a separate tool call.
+- **`event-query`** — search and list events with rich metadata. Use this as the primary entry point when you need to find an event by name, sort results, limit result count, or inspect event attributes such as admin/contributor/favorite/public/moderated state and guest/photo counts. Returns `url` per event — use it to retrieve the invite URL without a separate tool call.
 - **`search`** — full-text search across events. Narrower than `event-query`; reach for it when the user gives a free-form query like "Birthday 2024" without specifying which field to match.
 - **`fetch`** — ChatGPT-compatible detailed event fetch by event ID. Use it when a client expects the simplified `id`/`title`/`text`/`url` result shape; prefer `event-query` or `event-browse` for richer structured data.
 
 ### Event Lifecycle
 
-- **`event-create`** — create a new event by name. Returns the populated event record.
-- **`event-update`** — partially update an event. Send only the fields you intend to change (`name`, `public`, `favorite`, `moderated`, `from`/`to`). All fields except `favorite` require admin access; `favorite` stars the event for the current user and needs only guest access.
+- **`event-create`** — create a new event by name. Returns the populated event record with `isContributor: true`.
+- **`event-join`** — join an event for the signed-in user. Pass the organizer's invite code or full Partoska invitation link as `invite`; codes from printed cards are accepted too. Returns the same full event record as `event-query` and `event-create`, including `isContributor`. Existing access and preferences are preserved; repeating the call is safe. Requires an active account, event and invitation; banned users cannot join.
+- **`event-trusted`** — read, add, or remove an event's trusted guests by email or domain using optional `guests` and `remove` (default `false`). Requires admin access, including for public events. Every successful call returns `id` and the current saved `guests` array, normalized, deduplicated, and sorted alphabetically; an empty array means no entries are saved.
+- **`event-update`** — partially update an event. Send only the fields you intend to change (`name`, `description`, `public`, `favorite`, `moderated`, `from`/`to`). All fields except `favorite` require admin access; `favorite` stars the event for the current user and needs only guest access. Descriptions accept up to 1,000 characters after trimming; send `description: ""` to clear one. Returns only the event `id`.
+
+Trusted guests are people whose verified sign-in email matches an address or domain chosen by the organizer. When they join a private event using an invitation, they can upload, view, and download photos immediately without waiting for manual approval. Use individual emails for selected guests or a domain for everyone at a company or school.
+
+Use `event-trusted` for guest-list changes:
+
+| Arguments besides `id` | Behavior |
+| --- | --- |
+| `guests` omitted, `null`, or `[]`, with either `remove` value | Read the current list |
+| Non-empty `guests`, `remove` omitted or `false` | Add entries, preserving the existing list |
+| Non-empty `guests`, `remove: true` | Remove only these exact normalized entries; missing entries are ignored |
+
+For additions, pass only the new guests. To remove specific entries, pass only those entries with `remove: true`. Removing a domain entry leaves separately listed email addresses intact. To clear the list, read it and pass every returned entry as `guests` with `remove: true`; an empty input never clears a non-empty list.
+
+Entries are emails or domains (`anna@example.com`, `@example.com`, `example.com`, or `*@example.com`), with up to 200 entries per call, each up to 128 characters. The saved list can contain at most 200 unique entries, including existing entries when adding. Matching ignores case, and domains do not include subdomains. Adding also approves matching pending access requests immediately. Removing entries neither approves pending requests nor revokes access already granted.
 
 ### Photo Inspection & Curation
 
 - **`photo-list`** — list photos for a given event. Use to enumerate before previewing or curating. Check `isApproved` to identify pending photos in a moderated event.
-- **`photo-gallery`** — open an event's interactive photo gallery with metadata, favorite state and count, and navigation. Call it once with a starting photo, omit `includeData` (or leave it `false`), and let the user browse through the MCP App; the widget fetches preview binaries without loading them into model context. `includeData = true` returns the preview as base64 data: called directly, it only helps clients that render it as an image (many return base64 text you cannot see), but called from a code sandbox that writes it to a file, it is a data-transfer path when the shell can't fetch URLs. To look at photos yourself, follow "Seeing a Photo" in `references/review.md`. For a full-quality download link, use `photo-link`.
+- **`photo-gallery`** — open an event's interactive photo gallery with metadata and navigation. Returns `isApproved`, `isModerator`, and `isModerated` for approval state and moderation capabilities. `isFavorite` and `favorites` describe the photo; `isEventFavorite` and `eventFavorites` describe the event. Call it once with a starting photo, omit `includeData` (or leave it `false`), and let the user browse through the MCP App; the widget fetches preview binaries without loading them into model context. `includeData = true` returns the preview as base64 data: called directly, it only helps clients that render it as an image (many return base64 text you cannot see), but called from a code sandbox that writes it to a file, it is a data-transfer path when the shell can't fetch URLs. To look at photos yourself, follow "Seeing a Photo" in `references/review.md`. For a full-quality download link, use `photo-link`.
 - **`photo-link`** — returns a one-time download URL for a photo. Use when the user needs to save or download the file, or when you need the photo itself in your scratch space — for a collage once the user has picked it, or with `preview = true` to look at photos yourself (see `references/review.md`). Set `preview = false` (default) for the full-quality original; `preview = true` for a compressed thumbnail.
-- **`photo-picker`** — upload a photo or video to an event; also ships as an MCP App widget. When called with only `id`, returns event context (`event`, `name`, `url`, `guests`, `photos`, `allowVideo`, `quota`, `photo: null`) so the MCP App can present the upload UI. When called with `id` + `type` (`image/jpeg`, `video/mp4`, or `video/quicktime`) + `data` (base64 data URL, e.g. `data:image/jpeg;base64,...`), performs the upload and returns the new photo identifier in the `photo` field. In moderated events the upload is created as unapproved until a moderator approves it. **Prefer the MCP App widget path (call with `id` only and let the App handle the rest) over passing `data` directly whenever the client supports it** — base64-encoded photos and videos are large and will bloat the context window.
+- **`photo-picker`** — upload a photo or video to an event; also ships as an MCP App widget. When called with only `id`, returns event context (`event`, `name`, `url`, `guests`, `photos`), upload settings (`allowVideo`, `quota`), and `photo: null` so the MCP App can present the upload UI. Both context and upload results include event favorite state (`isFavorite`, `favorites`) and `previous`/`next` event IDs. Navigation includes only events the user can upload to, ordered by name and then event ID; either ID is `null` at its boundary. When called with `id` + `type` (`image/jpeg`, `video/mp4`, or `video/quicktime`) + `data` (base64 data URL, e.g. `data:image/jpeg;base64,...`), performs the upload and returns the new photo identifier in the `photo` field. In moderated events the upload is created as unapproved until a moderator approves it. **Prefer the MCP App widget path (call with `id` only and let the App handle the rest) over passing `data` directly whenever the client supports it** — base64-encoded photos and videos are large and will bloat the context window.
 - **`photo-favorite`** — mark (`favorite = true`) or unmark (`favorite = false`) a photo as a favorite for the current user. Explicit, not a toggle.
-- **`photo-approve`** — approve a photo in a moderated event, making it visible to the event's audience — for a public event, that includes anonymous visitors with the invite link — or with `approved = false` put it back on hold, hiding it again from everyone except its author and moderators. Returns the photo's current `isApproved`. Requires moderator permission; only moderated events accept `approved = false`. There is no tool to reject or delete a photo.
+- **`photo-approve`** — approve a photo in a moderated event, making it visible to the event's audience — for a public event, that includes anonymous visitors with the invite link — or with `approved = false` put it back on hold, hiding it again from everyone except its author and moderators. Returns the photo's current `isApproved`. Requires moderator permission; revoking approval requires both `isModerator` and `isModerated` to be true in the gallery context. There is no tool to reject or delete a photo.
 
 > **Photo access note.** `photo-list`, `photo-gallery`, `photo-picker`, and `photo-link` need guest access on a public event, and contributor access on a non-public one.
 
-> **Quota note.** The `quota` returned by `photo-picker` is the event's *remaining* upload capacity in bytes, not a fixed ceiling. 
+> **Upload limits.** The `quota` returned by `photo-picker` is the event tier's total upload capacity in raw file bytes. The server separately checks remaining event capacity and the user's upload quota. Current infrastructure also requires the entire encoded upload request to be **smaller than 10,000,000 bytes**; base64 and request overhead leave slightly less than 7.5 MB for the raw file, even when the event quota is larger.
 
 ### Sharing
 
-- **`event-browse`** — fetch event details with an inline QR code. Returns the `qrCode` field in the requested `format` (`svg` or `utf8`), plus `url`, favorite state, and `previous`/`next` event IDs for navigation. Also ships as an MCP App widget when the client supports it. Use this when the user wants event details, an inline QR preview, or event navigation. For SVG, save the content to a file (or embed it in an SVG/HTML deliverable) before presenting; for UTF-8, render it directly in a code block.
-- **`event-qr-link`** — returns a one-time download URL for a full-quality QR code file (PNG, SVG, or UTF-8). Use when the user needs to download or save the QR file. For in-context QR preview, use `event-browse` instead.
-- **`card-gallery`** — open the interactive share-card gallery. These are **pre-built themed cards** containing the event's QR code, intended to prompt guests to upload photos — not general-purpose design assets. Call it once with a starting design, omit `includeData` (or leave it `false`), and let the user browse designs through the MCP App; the widget fetches preview binaries without loading them into model context. Requires event admin access and `design`; optional values are `locale` (`en`, `cs`, `sk`, `pl`, `ru`, `es`, `de`, `fr`, `it`, `nl`, or `uk`), `layout` (`single` or `business`), `paper` (`a4` or `letter`), and boolean `background`.
+- **`event-browse`** — fetch event details with an inline QR code. Returns the `qrCode` field as an SVG image (`format: "svg"`), plus `url`, `description`, upload dates (`from`, `to`), access flags (`isAdmin`, `isContributor`), event favorite state (`isFavorite`, `favorites`), and `previous`/`next` event IDs for navigation. Also ships as an MCP App widget when the client supports it. Use this when the user wants event details, an inline QR preview, or event navigation. Save the SVG content to a file (or embed it in an SVG/HTML deliverable) before presenting.
+- **`event-qr-link`** — returns a one-time download URL for a full-quality QR code file (PNG by default, or SVG with `format: "svg"`). Use when the user needs to download or save the QR file. For in-context QR preview, use `event-browse` instead.
+- **`card-gallery`** — open the interactive share-card gallery. These are **pre-built themed cards** containing the event's QR code, intended to prompt guests to upload photos — not general-purpose design assets. Call it once with a starting design, omit `includeData` (or leave it `false`), and let the user browse designs through the MCP App; the widget fetches preview binaries without loading them into model context. Returns event favorite state (`isFavorite`, `favorites`). Requires event admin access and `design`; optional values are `locale` (`en`, `cs`, `sk`, `pl`, `ru`, `es`, `de`, `fr`, `it`, `nl`, or `uk`), `layout` (`single` or `business`), `paper` (`a4` or `letter`), and boolean `background`.
   - `bday` — birthday parties and anniversaries
   - `tech` — corporate events, conferences, hackathons
   - `match` — sport events and tournaments
@@ -90,6 +108,16 @@ Tool names below are the canonical Partoska MCP tool names. Different MCP client
 ---
 
 ## Common Workflows
+
+### Workflow: Join from an Invitation
+
+```
+1. event-join (invite = <code or full invitation link>)
+   → capture the returned event id and access flags
+2. check the access flags, report the result, and use that id for follow-up tools
+```
+
+Use `event-join` when the user wants to join, and pass the invitation as received. The invite code and invitation URL are not event IDs. For private events, trusted guests are approved immediately; existing organizers and contributors keep their access. Other guests receive a pending access request. After joining a private event, if both `isAdmin` and `isContributor` are false, tell the user approval is pending; joining alone does not grant access to private photos.
 
 ### Workflow: Find an Event and Inspect Its Media
 
@@ -143,9 +171,9 @@ Never pull photo bytes into the conversation as base64. If the client can't fetc
 ```
 1. event-create (name = "Summer BBQ")
    → capture the returned event id
-2. event-browse (id = <id>, format = "svg" or "utf8")
-   → shows event details with inline QR; svg: save to file or embed; utf8: render directly
-   OR event-qr-link (id = <id>, format = "png")
+2. event-browse (id = <id>)
+   → show event details and the SVG QR preview
+3. event-qr-link (id = <id>, format = "png") when the user wants the QR file
    → returns a one-time download URL; download it only if the AI client allows that, otherwise hand it to the user
 ```
 

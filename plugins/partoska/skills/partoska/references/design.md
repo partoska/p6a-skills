@@ -121,7 +121,7 @@ A small printed sign (typically table-card or A5/A6) inviting guests to upload t
   - Match language to the event's locale.
 - **Photo contest hook** (e.g. "Best photo wins X"): **ask the user first** before adding this. Never invent prizes unprompted — the host needs to actually deliver on whatever you put on the sign.
 - **Photos**: usually unnecessary on a QR stand. Offer only if the user asks.
-- Get the QR via `event-browse` — the inline `svg` format embeds directly into an SVG or HTML deliverable (also an MCP App widget); `utf8` renders in a code block. Use `event-qr-link` when the user needs a standalone QR file (one-time download URL for PNG/SVG/UTF-8).
+- Get the QR via `event-browse` — the SVG preview embeds directly into an SVG or HTML deliverable (also an MCP App widget). Use `event-qr-link` when the user needs a standalone QR file (one-time download URL for PNG or SVG; PNG is the default).
 
 ### Poster
 
