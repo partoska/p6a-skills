@@ -20,7 +20,7 @@ Explicit user commands to approve, put on hold, favorite, or unfavorite identifi
 
 Use this when a shell or code execution can reach the download host (e.g. `curl`, `wget`, or an HTTP library with network access), plus there is a way to view an image file (e.g. a file-read tool that displays images).
 
-1. **Get links.** Call `photo-link (id = <id>, photo = <photo-id>, preview = true)` for every photo in the batch, all in the same turn. The compressed preview is enough for judging; don't fetch originals for this.
+1. **Get links.** Call `photo-link (id = <id>, photo = <photo-id>, size = thumbnail)` for every photo in the batch, all in the same turn. The thumbnail is enough for judging; don't fetch originals for this.
 2. **Download at once.** In one shell command, download every URL immediately into a fresh empty directory, one simple filename per photo (e.g. `<photo-id>.jpg`). Check for HTTP 200 and run `file` to confirm each is a JPEG. The links are single-use and expire: never retry a failed or used URL — request a new link instead.
 3. **View.** Open every downloaded file with your image-viewing tool, all in the same turn.
 4. **Log.** Record photo id → decision → reason, so the final report doesn't depend on photos still being in context.
@@ -156,4 +156,4 @@ In a moderated event you can put flagged photos back on hold, once the user says
 - Moments cluster in time: once you find one match, check its neighbors by taken time.
 - Taken timestamps come from the camera and may be in UTC or off by a time zone; if matches don't line up with the user's hint, widen the window rather than giving up.
 - For a specific person, ask the user to point out one photo of them and match on visible context (clothing, place, company) — don't search by face across the event on your own.
-- Next steps worth offering: favorite the matches, get the full-quality originals via `photo-link (preview = false)`, or use them in a design (`design.md`).
+- Next steps worth offering: favorite the matches, get the full-quality originals via `photo-link (size = original)`, or use them in a design (`design.md`).

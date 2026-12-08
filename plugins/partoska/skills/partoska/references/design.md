@@ -95,7 +95,7 @@ For *any* asset type, ask yourself whether a real photo from the event would mak
 
 1. List photos with `photo-list`. Prefer the **most-favorited** ones — they're already validated as visually strong.
 2. Open `photo-gallery` once with a starting item, omitting `includeData` (or leaving it `false`). Let the user browse candidates inside the MCP App and pick; do not fetch each preview through separate tool calls.
-3. For each chosen photo, call `photo-link` and immediately download the URL into the client's scratch space — the URL is single-use and expires. Use `preview = false` (default) for print deliverables; `preview = true` is usually enough for screen-sized ones and much smaller.
+3. For each chosen photo, call `photo-link` and immediately download the URL into the client's scratch space — the URL is single-use and expires. Use `size = original` (default) for print deliverables; `size = preview` (1920 px on the short side) is enough for screen-sized ones and much smaller.
 4. Compose the deliverable from the local files in the sandbox (resize, crop, lay out, render). For a self-contained HTML page, inline the downloaded and resized images (e.g. as data URIs written by code in the sandbox) — never reference a one-time URL from the deliverable.
 
 If the client cannot fetch URLs, deliver the design as a template with clearly marked photo placeholders, and hand the user the `photo-link` URLs to download themselves.
@@ -180,7 +180,7 @@ A photo-driven piece built after (or during) the event — a printed collage, a 
 - **Curate hard**: 3–9 strong photos with room to breathe beat a tiled dump of everything. Let the user confirm the selection.
 - **Event name small and secondary** — the photos carry it. Date optional as a caption.
 - **QR optional** — a small "relive the event" corner tag works when the recap is shared before the event's upload window closes.
-- **Ask about the destination**: print (PDF) vs. screen/social (PNG/JPG or HTML) changes resolution, aspect ratio, margins, and whether `preview = true` downloads are good enough.
+- **Ask about the destination**: print (PDF) vs. screen/social (PNG/JPG or HTML) changes resolution, aspect ratio, margins, and whether `size = preview` downloads are good enough.
 
 ### Recap Story
 
