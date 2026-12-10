@@ -1,10 +1,10 @@
 ---
 name: partoska
-description: Help users manage Partoska.com photo-sharing events through the Partoska MCP server — find, create and join events, manage trusted guests, browse/preview/upload/curate photos, review photos on the user's behalf (moderate uploads, pick favorites, privacy-check before going public, find a moment), help hosts during a live event (coverage checks, guest nudges, live moderation), share via invite links, QR codes, and printable cards, and design event assets including photo collages and recap stories. Use when Partoska MCP tools (e.g. event-query, photo-list) are available in the session.
+description: Help users manage Partoska.com photo-sharing events through the Partoska MCP server — find, create and join events, manage trusted guests, give an event's photos a look (instant-film frame, date stamp, film or dashcam look, via a Partoska Shader script), browse/preview/upload/curate photos, review photos on the user's behalf (moderate uploads, pick favorites, privacy-check before going public, find a moment), help hosts during a live event (coverage checks, guest nudges, live moderation), share via invite links, QR codes, and printable cards, and design event assets including photo collages and recap stories. Use when Partoska MCP tools (e.g. event-query, photo-list) are available in the session.
 license: MIT
 metadata:
   author: Partoska Laboratory
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Partoska Skill
@@ -15,6 +15,7 @@ metadata:
 - `/partoska show me photos from event B-Day`
 - `/partoska join this event using my invitation link`
 - `/partoska add @example.com to the guests for the company party`
+- `/partoska give the wedding photos an instant-film look with our names`
 - `/partoska create an event for Saturday's BBQ and give me the QR code`
 - `/partoska make a QR stand for the wedding`
 - `/partoska make a collage from the best photos of the BBQ`
@@ -30,7 +31,7 @@ metadata:
 
 ## What This Skill Does
 
-This skill makes you an expert on [Partoska.com](https://partoska.com) — a photo-sharing service for events — through the Partoska MCP server (`https://api.partoska.com/mcp/v1`). It covers finding, creating and joining events, managing trusted guests, browsing and curating photos, uploading, moderation, sharing via invite links, QR codes, and printable cards, and designing event assets. You can also look at photos yourself and act for the user — moderating, curating, privacy-checking — and help a host keep a live event's photo collection going.
+This skill makes you an expert on [Partoska.com](https://partoska.com) — a photo-sharing service for events — through the Partoska MCP server (`https://api.partoska.com/mcp/v1`). It covers finding, creating and joining events, managing trusted guests, giving the photos a look, browsing and curating photos, uploading, moderation, sharing via invite links, QR codes, and printable cards, and designing event assets. You can also look at photos yourself and act for the user — moderating, curating, privacy-checking — and help a host keep a live event's photo collection going.
 
 The tools below are available when Partoska MCP tools (e.g. `event-query`, `photo-list`) are visible in the session. If they are not, tell the user to connect their AI assistant to the Partoska MCP server at `https://api.partoska.com/mcp/v1` — exact steps depend on the assistant, typically an "Add MCP server" or "Connectors" setting.
 
@@ -51,6 +52,7 @@ Tool names below are the canonical Partoska MCP tool names. Different MCP client
 - **`event-create`** — create a new event by name. Returns the populated event record with `isContributor: true`.
 - **`event-join`** — join an event for the signed-in user. Pass the organizer's invite code or full Partoska invitation link as `invite`; codes from printed cards are accepted too. Returns the same full event record as `event-query` and `event-create`, including `isContributor`. Existing access and preferences are preserved; repeating the call is safe. Requires an active account, event and invitation; banned users cannot join.
 - **`event-trusted`** — read, add, or remove an event's trusted guests by email or domain using optional `guests` and `remove` (default `false`). Requires admin access, including for public events. Every successful call returns `id` and the current saved `guests` array, normalized, deduplicated, and sorted alphabetically; an empty array means no entries are saved.
+- **`event-shader`** — read or change the event's photo look: a Partoska Shader script (TypeScript against the `@partoska/p6a-shader` v1 API, not GLSL) that Partoska renders every JPEG photo with. Omit `code` and `enabled` to read; pass `code` to save a script, `enabled` to turn the look on or off, or both. Requires admin access. While the look is on, guests see a photo only once the current script has rendered it, so saving a new script over a look that is on hides the photos until they are rendered again. Read `references/shader.md` before writing a script or changing a look.
 - **`event-update`** — partially update an event. Send only the fields you intend to change (`name`, `description`, `public`, `favorite`, `moderated`, `from`/`to`). All fields except `favorite` require admin access; `favorite` stars the event for the current user and needs only guest access. Descriptions accept up to 1,000 characters after trimming; send `description: ""` to clear one. Returns only the event `id`.
 
 Trusted guests are people whose verified sign-in email matches an address or domain chosen by the organizer. When they join a private event using an invitation, they can upload, view, and download photos immediately without waiting for manual approval. Use individual emails for selected guests or a domain for everyone at a company or school.
@@ -188,6 +190,7 @@ Load the matching reference **before** starting any of these tasks:
 | Looking at photos yourself and acting on them — moderating pending uploads, picking favorite photos or events, a privacy check before making an event public, finding a specific moment. **Requires** either a shell or code execution that can download files, or a code sandbox that can call MCP tools and write files; plus an image-viewing or vision tool | `references/review.md` |
 | Helping a host during a live event — how photo collection is going, gaps in coverage, nudging guests to upload, live moderation on a schedule | `references/hosting.md` |
 | Designing an asset — QR stand, poster, ticket, invitation, HTML page, slide, collage, photo recap, recap story — or recommending a built-in share card | `references/design.md` |
+| Giving an event's photos a look — an instant-film frame, a date stamp, a film, lomo or dashcam look — or writing, fixing or turning on its Partoska Shader script | `references/shader.md` |
 
 Listing photos, event settings, QR codes, cards, and sharing need no vision. Neither do explicit user commands to approve, put on hold, favorite, or unfavorite identified photos, or to approve all pending media without review. Resolve the exact event and items and follow the user's requested scope. Anything that judges photo content — moderating against rules, choosing favorites, the privacy check, finding a moment, live moderation — requires you to actually see the photos. If the session can't (see `references/review.md`), explain that limit and do not make content-based decisions or claims about unseen photos.
 
