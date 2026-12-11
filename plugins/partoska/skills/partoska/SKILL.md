@@ -4,7 +4,7 @@ description: Help users manage Partoska.com photo-sharing events through the Par
 license: MIT
 metadata:
   author: Partoska Laboratory
-  version: "3.3.1"
+  version: "3.3.2"
 ---
 
 # Partoska Skill
