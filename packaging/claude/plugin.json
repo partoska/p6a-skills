@@ -12,7 +12,6 @@
   "supportUrl": "https://www.partoska.com/contact",
   "privacyPolicyUrl": "https://www.partoska.com/legal/privacy-policy",
   "termsOfServiceUrl": "https://www.partoska.com/legal/terms-of-service",
-  "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/partoska/p6a-skills",
   "license": "MIT",
   "keywords": ["partoska", "photos", "events", "sharing", "qr-code", "mcp"]

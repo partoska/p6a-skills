@@ -53,10 +53,15 @@ jobs:
           archive: false
           if-no-files-found: error
       - name: Validate generated plugins
+        shell: bash
         run: |
           npm install -g @anthropic-ai/claude-code@2.1.317 @openai/codex@0.175.0
           claude plugin validate dist/claude --strict
-          claude plugin validate dist/claude/plugins/partoska --profile directory --strict
+          claude plugin validate dist/claude/plugins/partoska --strict
+          # The hosted directory refused the bundled logo. Allow the corresponding optional-icon warning.
+          claude plugin validate dist/claude/plugins/partoska --profile directory --json | tee "$RUNNER_TEMP/claude-directory.json"
+          jq -e '.success and all(.directory.findings[] | select(.severity == "warning");
+            .code == "ICON_MISSING" and .blocking == false and .hold == false)' "$RUNNER_TEMP/claude-directory.json"
           codex plugin marketplace add "$PWD/dist/codex"
           codex plugin add partoska@partoska
       - name: Create release

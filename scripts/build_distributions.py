@@ -98,10 +98,10 @@ def build(skill, version):
         "README.md": (PACKAGING / "plugin-readme.md").read_bytes(),
         "LICENSE.txt": (ROOT / "LICENSE").read_bytes(),
     }
+    # Keep the Claude directory submission text-only. Its policy check refused the bundled logo.
     claude = {
         **native,
         ".claude-plugin/plugin.json": json_bytes(plugin_manifest(PACKAGING / "claude", version)),
-        ".claude-plugin/icon.png": assets["assets/logo.png"],
     }
     for name, data in skill.items():
         if name == "SKILL.md" or (name.startswith("references/") and name.endswith(".md")):
