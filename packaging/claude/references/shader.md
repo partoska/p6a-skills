@@ -11,7 +11,7 @@ An organizer can apply a look to every JPEG in an event. Partoska keeps the uplo
 | Lomo | Combine saturated, cross-processed color with soft edges and a stronger vignette. Check that the corners still retain detail on an evening shot. |
 | Dashcam | Use cool contrast, a small recording dot and a readable time strip. Include location only when the organizer wants it visible to guests and the photo supplies it. Leave absent readings out. |
 
-For a custom treatment, start with the event's saved look or a suitable preset in Partoska. The [drawing reference](shader-api.md) lists the available inputs, drawing operations, fonts and limits. Try portrait and landscape samples and one with no capture details. Use the organizer's **Event administration → Look** preview to check the crop, caption and contrast.
+For a custom treatment, start with the event's saved look or a suitable preset in Partoska. The `shader-api` guide lists the available inputs, drawing operations, fonts and limits. Try portrait and landscape samples and one with no capture details. Use the organizer's **Event administration → Look** preview to check the crop, caption and contrast.
 
 ## Save, enable and monitor
 

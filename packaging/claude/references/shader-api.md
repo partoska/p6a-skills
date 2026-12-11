@@ -38,4 +38,4 @@ Each photo has a 15-second time limit and 512 MB of memory. A look can contain u
 | `REJECTED` | The renderer reports an unsupported operation. Use one of its supported drawing operations instead. |
 | `BAD_INPUT` | The renderer could not use that photo. Check whether other photos rendered successfully before changing the look. |
 
-Use the [event photo look guide](shader.md) to preview a correction and see how a change will affect guests.
+Use the `shader` guide to preview a correction and see how a change will affect guests.

@@ -45,10 +45,12 @@ For a host update, use event and photo counts, upload times and visible moments 
 
 ## Task guides
 
-Read the relevant guide before starting one of these tasks.
+The `references` folder beside this guide contains five Markdown documents. Open the document for the task at hand.
 
-- [Photo review](references/review.md) covers moderation, favorites, privacy checks and finding a moment in the gallery.
-- [Live hosting](references/hosting.md) covers gaps in coverage, guest reminders and recurring moderation.
-- [Event design](references/design.md) covers printable cards, custom signs, invitations, slides and photo recaps.
-- [Event photo looks](references/shader.md) covers choosing a look, previewing it and handling rendering failures.
-- [Photo look drawing reference](references/shader-api.md) describes the drawing interface, available metadata, typefaces and rendering limits.
+| Document name | When to use it |
+| --- | --- |
+| `review` | Moderate uploads, choose favorites, check privacy or find a particular moment. |
+| `hosting` | Check coverage at a live event, draft a guest reminder or run recurring moderation. |
+| `design` | Make printable cards, custom signs, invitations, slides or photo recaps. |
+| `shader` | Choose and preview a photo look or recover from a rendering failure. |
+| `shader-api` | Look up drawing operations, available photo metadata, typefaces and rendering limits. |
