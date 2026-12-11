@@ -4,17 +4,15 @@ A Partoska event can have a **photo look**: a script that Partoska runs on every
 
 The script is a **Partoska Shader script**: TypeScript (not GLSL) against the `@partoska/p6a-shader` v1 API, drawing on a Canvas-2D-like context. Only event admins can read or change it.
 
-Read these before writing a script:
+Read `references/shader-api.md` before writing a script. It describes the inputs, drawing methods, limits and errors and includes a minimal photo frame.
 
-- `references/shader-api.md` — the script API: the shape, the input (`image`, `meta`), every `ctx` method and property, limits, errors, good practice.
-- `references/shader-v1.d.ts` — the exact types.
-- `references/looks/` — the four looks the Partoska app offers, ready to use or to start from:
+Skill installations that include the TypeScript sources also provide the exact types in `references/shader-v1.d.ts` and the four app presets in `references/looks/`:
   - `instax.ts` — a white instant-film card with the event name below the photo
   - `disposable.ts` — warm flash colors, grain, darker corners and an orange date stamp
   - `lomo.ts` — saturated, cross-processed colors, soft edges and a heavy vignette
   - `dashcam.ts` — a cool, contrasty frame with a recording dot and a strip of date, time and GPS
 
-Start from the look closest to what the user wants rather than from nothing, and keep what already works in it.
+When the presets are available, start from the look closest to what the user wants. Otherwise use the documented API.
 
 ## What Partoska Gives a Script
 
@@ -52,7 +50,7 @@ Every call returns the whole look: `enabled`, `shader` (`id`, `version`, `code`,
 ## Workflow: Give an Event a Look
 
 1. **Read the look** (`event-shader` with only `id`). Note whether it is on, how many photos there are, and any errors.
-2. **Write the script.** Start from `references/looks/` and follow `references/shader-api.md`. Size everything relative to the photo, read `meta` with `?.` and fallbacks, and keep text readable on any background. If the `p6a-shader` CLI is available, render the script on a few real photos and look at them before saving (see the `p6a-shader` skill); otherwise say the look is untested.
+2. **Write the script.** Follow `references/shader-api.md`. Size everything relative to the photo, read `meta` with `?.` and fallbacks, and keep text readable on any background. If the `p6a-shader` CLI is available, render the script on a few real photos and look at them before saving (see the `p6a-shader` skill); otherwise say the look is untested.
 3. **Save it while the look is off when you can** (`code`): saving is then harmless, and a script that does not compile is refused with its line — fix it and save again.
 4. **Let the user check it.** The app shows the saved script on sample photos with this event's name, date and place: **Event administration → Look**. Offer that before turning the look on.
 5. **Before turning it on — or saving over a look that is on — ask the user**, and tell them what happens: guests will not see the event's photos until each is rendered, about `photos × 2` seconds in all. Then turn it on (`enabled: true`, or `code` with `enabled: true` for both at once).

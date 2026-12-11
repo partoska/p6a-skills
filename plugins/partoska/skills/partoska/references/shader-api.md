@@ -1,7 +1,6 @@
 # Script API v1
 
-The contract scripts are written against, for people and for LLMs. Types:
-[`shader-v1.d.ts`](shader-v1.d.ts).
+This guide describes the v1 script contract. Skill installations with TypeScript sources also include the declarations in `shader-v1.d.ts`.
 
 A script ("shader") is a TypeScript or plain JavaScript (ES2023) module of
 one shape. It runs in a sandbox with **no** `require`, other imports,

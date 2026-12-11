@@ -15,7 +15,7 @@ Manage Partoska events in-session through the Partoska MCP server: find, create,
 Installs the skill and connects the Partoska MCP server.
 
 ```bash
-claude plugin marketplace add partoska/p6a-skills
+claude plugin marketplace add partoska/p6a-skills#claude-dist
 claude plugin install partoska@partoska
 ```
 
@@ -52,6 +52,13 @@ Then invoke it in your agent:
 ## Repository Layout
 
 The repository is a plugin marketplace for Claude Code (`.claude-plugin/marketplace.json`) and Codex (`.agents/plugins/marketplace.json`). Each plugin lives in `plugins/<name>/` and holds its skills under `plugins/<name>/skills/`. `skills/<name>` at the root is a symlink to the plugin's copy, so existing paths keep working. Codex does not follow symlinks, so the real files must stay under `plugins/`.
+
+## Distribution
+
+Run `python3 scripts/build_distributions.py` from the repository to build both distributions locally.
+
+- **OpenAI.** On each push to `main`, the Build workflow provides a downloadable `partoska-openai-<version>.zip`. A `build-*` tag also attaches that ZIP to the GitHub Release. Upload the named ZIP directly to a draft for the existing Partoska plugin. The build combines the full skill with the listing, reviewer cases, MCP configuration, and release notes in `packaging/openai/`. Update the release notes when cutting a new version.
+- **Claude.** A `build-*` tag also updates the generated `claude-dist` branch after validation. In the Claude directory, select `partoska/p6a-skills`, branch `claude-dist`, folder `plugins/partoska`. The plugin includes the Markdown guides and uses Partoska OAuth. TypeScript presets and OpenAI agent metadata ship with the full skill. Make source changes on `main` and regenerate the branch.
 
 ## License
 

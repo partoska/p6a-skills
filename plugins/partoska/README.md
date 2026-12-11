@@ -30,13 +30,13 @@ The plugin connects only to the Partoska MCP server at `https://api.partoska.com
 In Claude Code, run:
 
 ```
-/plugin install partoska --marketplace partoska/p6a-skills
+/plugin install partoska --marketplace partoska/p6a-skills#claude-dist
 ```
 
 Or from your shell:
 
 ```bash
-claude plugin marketplace add partoska/p6a-skills
+claude plugin marketplace add partoska/p6a-skills#claude-dist
 claude plugin install partoska@partoska
 ```
 

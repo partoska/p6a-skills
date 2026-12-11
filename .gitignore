@@ -46,3 +46,6 @@
 # Environment
 .env
 .env.local
+
+# Local release outputs
+/dist/
