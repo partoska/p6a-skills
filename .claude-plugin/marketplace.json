@@ -1,19 +1,17 @@
 {
   "name": "partoska",
   "owner": {
-    "name": "Partoska Laboratory",
-    "email": "ask@partoska.com"
+    "name": "Partoska Laboratory"
   },
   "metadata": {
-    "description": "Partoska.com plugins for AI agents"
+    "description": "Partoska event photo galleries"
   },
   "plugins": [
     {
       "name": "partoska",
       "source": "./plugins/partoska",
       "description": "Upload photos and videos to Partoska events, publish or hide guest uploads, make galleries public or private, and grant guest access by email or domain.",
-      "category": "productivity",
-      "homepage": "https://www.partoska.com"
+      "category": "productivity"
     }
   ]
 }
