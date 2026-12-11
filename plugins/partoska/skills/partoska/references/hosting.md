@@ -6,10 +6,10 @@ Use `event-query` for the event window, guest count and moderation setting. Use 
 
 - Count arrivals in the last hour by **upload time**. Use **capture time** to examine which parts of the event those photos cover. A guest uploading an entire afternoon of photos at dinner counts as a recent arrival in the gallery.
 - Look for thin stretches in half-hour intervals during the event. Camera clocks can differ, and some media have no capture time. Give the number with missing times if it affects the answer.
-- If the host asks whether anyone photographed a speech, inspect visible photos around its scheduled time using the [photo review guide](review.md). An empty interval means you found no matching uploads for that stretch. Guests may still have the photos.
+- If the host asks whether anyone photographed a speech, inspect visible photos around its scheduled time using the `review` guide. An empty interval means you found no matching uploads for that stretch. Guests may still have the photos.
 - Include the pending count when moderation is on. This explains why the guest gallery may look quieter than the host's view. Guest and photo counts alone cannot tell you who contributed.
 
-For a reminder, draft a short request in the language guests use. For example, “Did anyone catch the speeches from the back of the room? We'd love to see those photos.” Follow it with the event invitation returned by Partoska and give the draft to the host to send. If guests are still in the room, the same request can go on a [QR stand or screen slide](design.md). Sharing an invitation preserves the current access rules.
+For a reminder, draft a short request in the language guests use. For example, “Did anyone catch the speeches from the back of the room? We'd love to see those photos.” Follow it with the event invitation returned by Partoska and give the draft to the host to send. If guests are still in the room, use the `design` guide to put the same request on a QR stand or screen slide. Sharing an invitation preserves the current access rules.
 
 ## Run moderation during the event
 
