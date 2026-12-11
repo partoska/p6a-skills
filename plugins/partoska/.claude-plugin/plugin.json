@@ -1,0 +1,27 @@
+{
+  "name": "partoska",
+  "displayName": "Partoska",
+  "version": "3.3.0",
+  "description": "Run Partoska photo-sharing events: create and join events, manage guests, moderate uploads, pick favorites, and share via QR codes and printable cards",
+  "author": {
+    "name": "Partoska Laboratory",
+    "email": "ask@partoska.com",
+    "url": "https://lab.partoska.com"
+  },
+  "homepage": "https://www.partoska.com",
+  "documentationUrl": "https://www.partoska.com/features/skill-for-ai-agents",
+  "supportUrl": "https://www.partoska.com/contact",
+  "privacyPolicyUrl": "https://www.partoska.com/legal/privacy-policy",
+  "termsOfServiceUrl": "https://www.partoska.com/legal/terms-of-service",
+  "icon": "./.claude-plugin/icon.png",
+  "repository": "https://github.com/partoska/p6a-skills",
+  "license": "MIT",
+  "keywords": [
+    "partoska",
+    "photos",
+    "events",
+    "sharing",
+    "qr-code",
+    "mcp"
+  ]
+}
