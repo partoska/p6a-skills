@@ -106,6 +106,8 @@ def build(skill, version):
         "README.md": (claude_source / "README.md").read_bytes(),
         "skills/partoska/SKILL.md": guide.replace("{{version}}", version).encode(),
     }
+    for name in ("review.md", "hosting.md", "design.md", "shader.md", "shader-api.md"):
+        claude[f"skills/partoska/references/{name}"] = (claude_source / "references" / name).read_bytes()
     codex = {
         **native,
         **assets,

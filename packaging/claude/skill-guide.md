@@ -42,3 +42,13 @@ Use `photo-favorite` to add or remove a personal favorite. When asked to choose 
 Use `event-shader` to inspect the current look and rendering progress. For a requested change, an organizer can save a supplied look or enable or disable a saved one. Offer a preview in event administration first. Before enabling a look or changing an active one, explain that guests see each JPEG again after rendering and confirm the change. Turning a look off shows the original photos.
 
 For a host update, use event and photo counts, upload times and visible moments to describe coverage. Report gaps and draft a reminder for the host to send. For recurring moderation, agree on the event, criteria, interval and stop time, and only promise recurring checks when the current session supports them.
+
+## Task guides
+
+Read the relevant guide before starting one of these tasks.
+
+- [Photo review](references/review.md) covers moderation, favorites, privacy checks and finding a moment in the gallery.
+- [Live hosting](references/hosting.md) covers gaps in coverage, guest reminders and recurring moderation.
+- [Event design](references/design.md) covers printable cards, custom signs, invitations, slides and photo recaps.
+- [Event photo looks](references/shader.md) covers choosing a look, previewing it and handling rendering failures.
+- [Photo look drawing reference](references/shader-api.md) describes the drawing interface, available metadata, typefaces and rendering limits.
