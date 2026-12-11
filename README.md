@@ -2,6 +2,8 @@
 
 A collection of agent skills for [Partoska.com](https://partoska.com), a photo-sharing service for events.
 
+[![Partoska skill version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fpartoska%2Fp6a-skills%2Fcodex-dist%2Fplugins%2Fpartoska%2F.codex-plugin%2Fplugin.json&query=%24.version&label=partoska&color=blue)](https://github.com/partoska/p6a-skills/releases/latest)
+
 ## Skills
 
 ### `partoska` (MCP)
@@ -41,13 +43,6 @@ After installation, invoke the skill in your agent.
 ```
 /partoska show me photos from event B-Day
 ```
-
-## Distribution
-
-Edit the skill in `skills/partoska/` and platform-specific packaging files in `packaging/`. Run `python3 scripts/build_distributions.py` to build the ZIPs and marketplace trees under `dist/`. The build takes the version from `skills/partoska/SKILL.md`.
-
-- **OpenAI.** On each push to `main`, the Build workflow provides a downloadable `partoska-openai-<version>.zip`. A `build-*` tag also attaches that ZIP to the GitHub Release. Upload the named ZIP directly to a draft for the existing Partoska plugin. The build combines the full skill with the listing, reviewer cases, MCP configuration, and release notes in `packaging/openai/`. Update the release notes when cutting a new version.
-- **Native marketplaces.** A `build-*` tag refreshes `claude-dist` and `codex-dist` after validation. For the Claude directory, select branch `claude-dist` and folder `plugins/partoska`. Its plugin contains the Markdown guides. The Codex marketplace includes the full skill, TypeScript presets, and agent metadata.
 
 ## License
 

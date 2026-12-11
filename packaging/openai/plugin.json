@@ -100,7 +100,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Adds event joining by invitation, trusted guest management, and photo looks for event administrators. Updates photo download size guidance and QR previews."
+        "release_notes": "Since 3.0.0, adds event joining by invitation, trusted guest management, and photo looks for event administrators. Updates photo download size guidance and QR previews. Version 3.3.1 clarifies how uploads, moderation, and guest access work in the native plugin listing."
       }
     }
   }

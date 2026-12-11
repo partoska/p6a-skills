@@ -1,7 +1,7 @@
 {
   "name": "partoska",
   "displayName": "Partoska",
-  "description": "Run Partoska photo-sharing events: create and join events, manage guests, moderate uploads, pick favorites, and share via QR codes and printable cards",
+  "description": "Upload photos and videos to Partoska events, publish or hide guest uploads, make galleries public or private, and grant guest access by email or domain.",
   "author": {
     "name": "Partoska Laboratory",
     "email": "ask@partoska.com",
