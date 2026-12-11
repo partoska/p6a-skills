@@ -1,0 +1,46 @@
+{
+  "name": "partoska",
+  "description": "Run Partoska photo-sharing events: create and join events, manage guests, moderate uploads, pick favorites, and share via QR codes and printable cards",
+  "author": {
+    "name": "Partoska Laboratory",
+    "email": "ask@partoska.com",
+    "url": "https://lab.partoska.com"
+  },
+  "homepage": "https://www.partoska.com",
+  "repository": "https://github.com/partoska/p6a-skills",
+  "license": "MIT",
+  "keywords": [
+    "partoska",
+    "photos",
+    "events",
+    "sharing",
+    "qr-code",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Partoska",
+    "shortDescription": "Manage guest photos at events",
+    "longDescription": "Partoska collects photos from guests at weddings, birthdays, and parties through an invite link or QR code. Use it to create, join, and update events, manage trusted guests by email or domain, browse and upload photos, moderate guest uploads, pick favorites, check photos before an event goes public, and share via invite links, QR codes, and printable cards. It can also design event assets such as posters, collages, and recap stories.",
+    "developerName": "Partoska Laboratory",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://www.partoska.com",
+    "privacyPolicyURL": "https://www.partoska.com/legal/privacy-policy",
+    "termsOfServiceURL": "https://www.partoska.com/legal/terms-of-service",
+    "defaultPrompt": [
+      "Show me the latest photos from my event",
+      "Create an event for Saturday and give me the QR code",
+      "Moderate the pending photos at my party"
+    ],
+    "composerIcon": "./assets/composer-icon.png",
+    "logo": "./assets/logo.png",
+    "screenshots": []
+  },
+  "version": "3.3.0"
+}
