@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "app-69732efbec4c8191b922536df9857357",
-  "description": "Create and manage Partoska photo-sharing events, browse and upload photos, moderate galleries, and share invite links, QR codes, and printable cards.",
+  "description": "{{description}}",
   "author": {
     "name": "Partoska",
     "email": "ask@partoska.com",
@@ -20,8 +20,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Partoska",
-        "shortDescription": "Manage event photo galleries",
-        "longDescription": "Ever spent hours chasing down photos scattered across chat groups, email threads, and random cloud folders after a party? Partoska fixes that.\nCreate an event, share a link or QR code, and watch the photos roll in—from everyone, in one place, in full quality.\nPerfect for weddings, birthday parties, team events, family reunions, corporate gatherings, sports matches, camps, and anywhere people take photos worth keeping.",
+        "shortDescription": "{{shortDescription}}",
+        "longDescription": "{{longDescription}}",
         "developerName": "Partoska",
         "category": "Productivity",
         "capabilities": [

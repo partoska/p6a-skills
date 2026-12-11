@@ -52,19 +52,30 @@ def write_zip(filename, files):
     return DIST / filename
 
 
-def plugin_manifest(directory, version):
-    manifest = json.loads((directory / "plugin.json").read_bytes())
+def read_listing_template(path, listing):
+    def fill_fields(fields):
+        for key, value in fields.items():
+            if isinstance(value, str) and value.startswith("{{") and value.endswith("}}"):
+                fields[key] = listing[value[2:-2]]
+        return fields
+
+    return json.loads(path.read_bytes(), object_hook=fill_fields)
+
+
+def plugin_manifest(directory, version, listing):
+    manifest = read_listing_template(directory / "plugin.json", listing)
     manifest["version"] = version
     return manifest
 
 
-def write_marketplace(platform, manifest_path, files):
+def write_marketplace(platform, manifest_path, files, listing):
     target = DIST / platform
     with tempfile.TemporaryDirectory(dir=DIST) as staging:
         tree = Path(staging) / platform
         marketplace = tree / manifest_path
         marketplace.parent.mkdir(parents=True)
-        shutil.copyfile(PACKAGING / platform / "marketplace.json", marketplace)
+        catalog = read_listing_template(PACKAGING / platform / "marketplace.json", listing)
+        marketplace.write_bytes(json_bytes(catalog))
         for name, data in files.items():
             path = tree / "plugins/partoska" / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -76,12 +87,13 @@ def write_marketplace(platform, manifest_path, files):
 
 
 def build(skill, version):
+    listing = json.loads((PACKAGING / "listing.json").read_bytes())
     assets = {
         f"assets/{name}": (PACKAGING / "assets" / name).read_bytes()
         for name in ("logo.png", "composer-icon.png")
     }
     contents = {f"skills/partoska/{name}": data for name, data in skill.items()}
-    manifest = plugin_manifest(OPENAI, version)
+    manifest = plugin_manifest(OPENAI, version, listing)
     openai = {
         **contents,
         "plugin.json": json_bytes(manifest),
@@ -97,26 +109,31 @@ def build(skill, version):
         ".mcp.json": (PACKAGING / "mcp.json").read_bytes(),
         "LICENSE.txt": (ROOT / "LICENSE").read_bytes(),
     }
-    # The directory edition documents workflows using the connected Partoska tools.
     claude_source = PACKAGING / "claude"
-    guide = (claude_source / "skill-guide.md").read_text(encoding="utf-8")
+    # Keep shared text on either side of the full edition's navigation.
+    try:
+        before, tail = skill["SKILL.md"].split(b"\n<!-- full-edition -->\n")
+        _, after = tail.split(b"<!-- /full-edition -->\n")
+    except ValueError as exc:
+        raise ValueError("Expected one marked full-edition block in SKILL.md") from exc
     claude = {
         **native,
-        ".claude-plugin/plugin.json": json_bytes(plugin_manifest(claude_source, version)),
+        ".claude-plugin/plugin.json": json_bytes(plugin_manifest(claude_source, version, listing)),
         "README.md": (claude_source / "README.md").read_bytes(),
-        "skills/partoska/SKILL.md": guide.replace("{{version}}", version).encode(),
+        "skills/partoska/SKILL.md": before + after,
     }
-    for name in ("review.md", "hosting.md", "design.md", "shader.md", "shader-api.md"):
-        claude[f"skills/partoska/references/{name}"] = (claude_source / "references" / name).read_bytes()
+    for name, data in skill.items():
+        if Path(name).parent == Path("references") and name.endswith(".md"):
+            claude[f"skills/partoska/{name}"] = data
     codex = {
         **native,
         **assets,
         **contents,
         "README.md": (PACKAGING / "plugin-readme.md").read_bytes(),
-        ".codex-plugin/plugin.json": json_bytes(plugin_manifest(PACKAGING / "codex", version)),
+        ".codex-plugin/plugin.json": json_bytes(plugin_manifest(PACKAGING / "codex", version, listing)),
     }
-    print(write_marketplace("claude", ".claude-plugin/marketplace.json", claude))
-    print(write_marketplace("codex", ".agents/plugins/marketplace.json", codex))
+    print(write_marketplace("claude", ".claude-plugin/marketplace.json", claude, listing))
+    print(write_marketplace("codex", ".agents/plugins/marketplace.json", codex, listing))
     print(write_zip(f"partoska-openai-{version}.zip", openai))
     print(write_zip(f"partoska_skill_v{version}.zip", skill))
     print(write_zip(f"partoska_plugin_v{version}.zip", {**claude, **codex}))

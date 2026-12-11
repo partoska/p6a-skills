@@ -1,6 +1,6 @@
 {
   "name": "partoska",
-  "description": "Run Partoska photo-sharing events: create and join events, manage guests, moderate uploads, pick favorites, and share via QR codes and printable cards",
+  "description": "{{description}}",
   "author": {
     "name": "Partoska Laboratory",
     "email": "ask@partoska.com",
@@ -14,8 +14,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Partoska",
-    "shortDescription": "Manage guest photos at events",
-    "longDescription": "Partoska collects photos from guests at weddings, birthdays, and parties through an invite link or QR code. Use it to create, join, and update events, manage trusted guests by email or domain, browse and upload photos, moderate guest uploads, pick favorites, check photos before an event goes public, and share via invite links, QR codes, and printable cards. It can also design event assets such as posters, collages, and recap stories.",
+    "shortDescription": "{{shortDescription}}",
+    "longDescription": "{{longDescription}}",
     "developerName": "Partoska Laboratory",
     "category": "Productivity",
     "capabilities": ["Interactive", "Read", "Write"],

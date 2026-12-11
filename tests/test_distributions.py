@@ -1,0 +1,50 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from scripts import build_distributions as distributions
+
+
+class SharedSkillTest(unittest.TestCase):
+    def test_new_guides_reach_the_intended_editions(self):
+        skill = {
+            "SKILL.md": (
+                b"Intro\n\n<!-- full-edition -->\nAdvanced pointer\n"
+                b"<!-- /full-edition -->\n\nShared ending\n"
+            ),
+            "references/new-guide.md": b"Shared instructions",
+            "advanced/new-guide.md": b"File handling",
+            "advanced/looks/new.ts": b"// Example preset",
+        }
+        with tempfile.TemporaryDirectory() as tmp, patch.object(distributions, "DIST", Path(tmp)):
+            distributions.build(skill, "1.2.3")
+            dist = Path(tmp)
+            expected_skills = {
+                "claude": {
+                    "SKILL.md": b"Intro\n\nShared ending\n",
+                    "references/new-guide.md": skill["references/new-guide.md"],
+                },
+                "codex": skill,
+            }
+            for platform, expected in expected_skills.items():
+                directory = dist / platform / "plugins/partoska/skills/partoska"
+                with self.subTest(platform=platform):
+                    files = {
+                        path.relative_to(directory).as_posix(): path.read_bytes()
+                        for path in directory.rglob("*") if path.is_file()
+                    }
+                    self.assertEqual(files, expected)
+
+            for filename, prefix in (
+                ("partoska_skill_v1.2.3.zip", ""),
+                ("partoska_plugin_v1.2.3.zip", "skills/partoska/"),
+                ("partoska-openai-1.2.3.zip", "skills/partoska/"),
+            ):
+                with self.subTest(filename=filename), ZipFile(dist / filename) as archive:
+                    files = {
+                        name[len(prefix):]: archive.read(name)
+                        for name in archive.namelist() if name.startswith(prefix)
+                    }
+                    self.assertEqual(files, skill)

@@ -44,6 +44,12 @@ After installation, invoke the skill in your agent.
 /partoska show me photos from event B-Day
 ```
 
+## Maintaining the skill
+
+Edit [the skill](skills/partoska/SKILL.md) and its [task guides](skills/partoska/references/) once for all editions. The standalone installer reads this directory directly. The release build also includes the [advanced guides and presets](skills/partoska/advanced/) in OpenAI and Codex. For the Claude directory it copies the shared task guides and omits the entrypoint's **Advanced workflows** section.
+
+Edit [the listing descriptions](packaging/listing.json) for wording shared by the plugin manifests. Each platform's submission fields live under `packaging/`. To build the ZIPs and marketplace directories locally, run `python3 scripts/build_distributions.py` after staging new or moved skill files.
+
 ## License
 
 MIT License. See [LICENSE](LICENSE) file for details.

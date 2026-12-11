@@ -46,6 +46,8 @@ jobs:
           fetch-depth: 0
       - name: Build submission distributions
         run: python3 scripts/build_distributions.py
+      - name: Verify shared and advanced skill packaging
+        run: python3 -m unittest discover -s tests
       - name: Upload the OpenAI portal ZIP
         uses: actions/upload-artifact@v7
         with:

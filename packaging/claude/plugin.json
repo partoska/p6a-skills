@@ -1,7 +1,7 @@
 {
   "name": "partoska",
   "displayName": "Partoska",
-  "description": "Upload photos and videos to Partoska events, publish or hide guest uploads, make galleries public or private, and grant guest access by email or domain.",
+  "description": "{{description}}",
   "author": {
     "name": "Partoska Laboratory",
     "url": "https://lab.partoska.com"

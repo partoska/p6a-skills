@@ -10,7 +10,7 @@
     {
       "name": "partoska",
       "source": "./plugins/partoska",
-      "description": "Upload photos and videos to Partoska events, publish or hide guest uploads, make galleries public or private, and grant guest access by email or domain.",
+      "description": "{{description}}",
       "category": "productivity"
     }
   ]
