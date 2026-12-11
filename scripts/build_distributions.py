@@ -95,21 +95,22 @@ def build(skill, version):
         openai[asset.as_posix()] = (PACKAGING / asset).read_bytes()
     native = {
         ".mcp.json": (PACKAGING / "mcp.json").read_bytes(),
-        "README.md": (PACKAGING / "plugin-readme.md").read_bytes(),
         "LICENSE.txt": (ROOT / "LICENSE").read_bytes(),
     }
-    # Keep the Claude directory submission text-only. Its policy check refused the bundled logo.
+    # The directory edition documents workflows using the connected Partoska tools.
+    claude_source = PACKAGING / "claude"
+    guide = (claude_source / "skill-guide.md").read_text(encoding="utf-8")
     claude = {
         **native,
-        ".claude-plugin/plugin.json": json_bytes(plugin_manifest(PACKAGING / "claude", version)),
+        ".claude-plugin/plugin.json": json_bytes(plugin_manifest(claude_source, version)),
+        "README.md": (claude_source / "README.md").read_bytes(),
+        "skills/partoska/SKILL.md": guide.replace("{{version}}", version).encode(),
     }
-    for name, data in skill.items():
-        if name == "SKILL.md" or (name.startswith("references/") and name.endswith(".md")):
-            claude[f"skills/partoska/{name}"] = data
     codex = {
         **native,
         **assets,
         **contents,
+        "README.md": (PACKAGING / "plugin-readme.md").read_bytes(),
         ".codex-plugin/plugin.json": json_bytes(plugin_manifest(PACKAGING / "codex", version)),
     }
     print(write_marketplace("claude", ".claude-plugin/marketplace.json", claude))

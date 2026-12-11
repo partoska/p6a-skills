@@ -1,0 +1,21 @@
+# Partoska
+
+Use Claude to collect and share photos from a wedding, party or team event. Ask to see your event gallery, create a printable QR invitation, or review pending photos against rules you choose. Partoska uses your signed-in account and checks your role in the selected event.
+
+## What the Partoska server can do
+
+- **Create or join an event.** `event-create` creates an event owned by you and returns an invitation. `event-join` uses an invitation to join as you or request access to a private event.
+- **Change event visibility and moderation.** An organizer can use `event-update` to make the gallery public or private, turn upload moderation on or off, or change event details and upload dates. In a public event, people with the invitation can view visible media while signed out.
+- **Grant guest access.** An organizer can use `event-trusted` to add or remove a trusted email address or domain. An addition immediately approves matching pending requests and grants future matching guests access when they join by invitation. Removing an entry deletes that trust rule. Guests who already have access keep it.
+- **Send photos and videos to the gallery.** `photo-picker` sends media you choose to Partoska. Guests may see new uploads immediately in an unmoderated event. In a moderated event, uploads await approval.
+- **Publish or hide a guest upload.** A moderator can use `photo-approve` to publish an upload to the event audience. In a public gallery, this includes signed-out visitors with the invitation. Putting an item back on hold hides it from other guests and keeps the file available to its author and moderators.
+- **Change the photos guests see.** An organizer can use `event-shader` to save a photo look or turn a saved look on or off. Changing an active look temporarily hides each photo until it finishes rendering. Turning it off shows the original photos.
+- **Save favorites.** `photo-favorite` changes your personal photo favorites. `event-update` can also star an event for you.
+
+You can browse photos, get an invitation or a QR card, check the gallery before making it public, and ask for a reminder you can send to guests. For a visual review, Claude needs to be able to see the photos you want reviewed.
+
+## Try it
+
+- Show me the photos from my birthday party.
+- Create an event for Saturday and give me its QR card.
+- Check the pending wedding photos for visible name badges before approving them.
