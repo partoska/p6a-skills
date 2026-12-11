@@ -43,7 +43,7 @@ claude plugin install partoska@partoska
 ### Codex
 
 ```bash
-codex plugin marketplace add partoska/p6a-skills
+codex plugin marketplace add partoska/p6a-skills --ref codex-dist
 codex plugin add partoska@partoska
 ```
 
