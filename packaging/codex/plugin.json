@@ -1,6 +1,5 @@
 {
   "name": "partoska",
-  "version": "3.3.0",
   "description": "Run Partoska photo-sharing events: create and join events, manage guests, moderate uploads, pick favorites, and share via QR codes and printable cards",
   "author": {
     "name": "Partoska Laboratory",

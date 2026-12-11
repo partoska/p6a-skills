@@ -1,4 +1,4 @@
-"""Build the Claude directory tree and the OpenAI portal ZIP from one skill."""
+"""Build the release ZIPs and both native marketplaces from one skill."""
 
 import json
 import re
@@ -10,9 +10,9 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins/partoska"
-SKILL = (ROOT / "skills/partoska").resolve()
-OPENAI = ROOT / "packaging/openai"
+SKILL = ROOT / "skills/partoska"
+PACKAGING = ROOT / "packaging"
+OPENAI = PACKAGING / "openai"
 DIST = ROOT / "dist"
 
 
@@ -35,23 +35,7 @@ def skill_files():
     return files
 
 
-def build_openai(skill, version):
-    manifest = json.loads((OPENAI / "plugin.json").read_bytes())
-    manifest["version"] = version
-    interface = manifest["extensions"]["com.openai"]["interface"]
-    files = {
-        "plugin.json": json_bytes(manifest),
-        "mcp.json": (OPENAI / "mcp.json").read_bytes(),
-        "README.md": (OPENAI / "README.md").read_bytes(),
-    }
-    for key in ("logo", "composerIcon"):
-        asset = Path(interface[key])
-        if asset.parent != Path("assets"):
-            raise ValueError(f"Expected a plugin asset for {key}")
-        files[asset.as_posix()] = (PLUGIN / asset).read_bytes()
-    files.update({f"skills/partoska/{name}": data for name, data in skill.items()})
-
-    filename = f"partoska-openai-{version}.zip"
+def write_zip(filename, files):
     with tempfile.TemporaryDirectory(dir=DIST) as staging:
         archive = Path(staging) / filename
         with ZipFile(archive, "w") as bundle:
@@ -68,31 +52,19 @@ def build_openai(skill, version):
     return DIST / filename
 
 
-def build_claude(skill, version):
-    manifest = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_bytes())
-    if manifest["version"] != version:
-        raise ValueError("Claude manifest and skill versions differ")
-    icon = (PLUGIN / manifest["icon"]).read_bytes()
-    manifest["icon"] = "./.claude-plugin/icon.png"
-    files = {
-        ".claude-plugin/plugin.json": json_bytes(manifest),
-        ".claude-plugin/icon.png": icon,
-        ".mcp.json": (PLUGIN / ".mcp.json").read_bytes(),
-        "README.md": (PLUGIN / "README.md").read_bytes(),
-        "LICENSE.txt": (ROOT / "LICENSE").read_bytes(),
-    }
-    # The Claude plugin uses the skill instructions and reference guides.
-    # TypeScript presets and OpenAI agent metadata belong to the full skill.
-    for name, data in skill.items():
-        if name == "SKILL.md" or (name.startswith("references/") and name.endswith(".md")):
-            files[f"skills/partoska/{name}"] = data
+def plugin_manifest(directory, version):
+    manifest = json.loads((directory / "plugin.json").read_bytes())
+    manifest["version"] = version
+    return manifest
 
-    target = DIST / "claude"
+
+def write_marketplace(platform, manifest_path, files):
+    target = DIST / platform
     with tempfile.TemporaryDirectory(dir=DIST) as staging:
-        tree = Path(staging) / "claude"
-        marketplace = tree / ".claude-plugin/marketplace.json"
+        tree = Path(staging) / platform
+        marketplace = tree / manifest_path
         marketplace.parent.mkdir(parents=True)
-        shutil.copyfile(ROOT / ".claude-plugin/marketplace.json", marketplace)
+        shutil.copyfile(PACKAGING / platform / "marketplace.json", marketplace)
         for name, data in files.items():
             path = tree / "plugins/partoska" / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -103,6 +75,50 @@ def build_claude(skill, version):
     return target
 
 
+def build(skill, version):
+    assets = {
+        f"assets/{name}": (PACKAGING / "assets" / name).read_bytes()
+        for name in ("logo.png", "composer-icon.png")
+    }
+    contents = {f"skills/partoska/{name}": data for name, data in skill.items()}
+    manifest = plugin_manifest(OPENAI, version)
+    openai = {
+        **contents,
+        "plugin.json": json_bytes(manifest),
+        "mcp.json": (OPENAI / "mcp.json").read_bytes(),
+        "README.md": (OPENAI / "README.md").read_bytes(),
+    }
+    for key in ("logo", "composerIcon"):
+        asset = Path(manifest["extensions"]["com.openai"]["interface"][key])
+        if asset.parent != Path("assets"):
+            raise ValueError(f"Expected a plugin asset for {key}")
+        openai[asset.as_posix()] = (PACKAGING / asset).read_bytes()
+    native = {
+        ".mcp.json": (PACKAGING / "mcp.json").read_bytes(),
+        "README.md": (PACKAGING / "plugin-readme.md").read_bytes(),
+        "LICENSE.txt": (ROOT / "LICENSE").read_bytes(),
+    }
+    claude = {
+        **native,
+        ".claude-plugin/plugin.json": json_bytes(plugin_manifest(PACKAGING / "claude", version)),
+        ".claude-plugin/icon.png": assets["assets/logo.png"],
+    }
+    for name, data in skill.items():
+        if name == "SKILL.md" or (name.startswith("references/") and name.endswith(".md")):
+            claude[f"skills/partoska/{name}"] = data
+    codex = {
+        **native,
+        **assets,
+        **contents,
+        ".codex-plugin/plugin.json": json_bytes(plugin_manifest(PACKAGING / "codex", version)),
+    }
+    print(write_marketplace("claude", ".claude-plugin/marketplace.json", claude))
+    print(write_marketplace("codex", ".agents/plugins/marketplace.json", codex))
+    print(write_zip(f"partoska-openai-{version}.zip", openai))
+    print(write_zip(f"partoska_skill_v{version}.zip", skill))
+    print(write_zip(f"partoska_plugin_v{version}.zip", {**claude, **codex}))
+
+
 if __name__ == "__main__":
     skill = skill_files()
     frontmatter = skill["SKILL.md"].decode().split("\n---\n", 1)[0]
@@ -110,5 +126,4 @@ if __name__ == "__main__":
     if not match:
         raise ValueError("Missing skill metadata.version")
     DIST.mkdir(exist_ok=True)
-    print(build_openai(skill, match[1]))
-    print(build_claude(skill, match[1]))
+    build(skill, match[1])
