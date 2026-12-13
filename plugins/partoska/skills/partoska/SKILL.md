@@ -1,10 +1,10 @@
 ---
 name: partoska
-description: Help people host Partoska photo events using the connected Partoska tools. Use for event invitations, guest access, galleries, moderation, photo looks, QR cards and recaps.
+description: Help people host Partoska photo events using the connected Partoska tools. Use for invitations, guest access, galleries, moderation, custom photo looks such as vintage filters and instant-film frames, QR cards and recaps.
 license: MIT
 metadata:
   author: Partoska Laboratory
-  version: "3.3.5"
+  version: "3.3.6"
 ---
 
 # Partoska events
@@ -39,7 +39,7 @@ Use `photo-favorite` to add or remove a personal favorite. When asked to choose 
 
 ## Photo looks and live hosting
 
-Use `event-shader` to inspect the current look and rendering progress. For a requested change, an organizer can save a supplied look or enable or disable a saved one. Offer a preview in event administration first. Before enabling a look or changing an active one, explain that guests see each JPEG again after rendering and confirm the change. Turning a look off shows the original photos.
+When an organizer asks for a look such as vintage film or an instant-film frame, use `event-shader` to inspect the current look, then write or adapt a shader for their request. If they supply a finished shader, use that version. A new event can have an empty gallery and no saved look. Read the `shader` and `shader-api` guides before authoring. Offer a preview in event administration. Before enabling a look or changing an active one, explain that guests see each JPEG again after rendering and confirm the change. Turning a look off shows the original photos.
 
 For a host update, use event and photo counts, upload times and visible moments to describe coverage. Report gaps and draft a reminder for the host to send. For recurring moderation, agree on the event, criteria, interval and stop time, and only promise recurring checks when the current session supports them.
 
@@ -52,5 +52,5 @@ The `references` folder beside this guide contains five Markdown documents. Open
 | `review` | Moderate uploads, choose favorites, check privacy or find a particular moment. |
 | `hosting` | Check coverage at a live event, draft a guest reminder or run recurring moderation. |
 | `design` | Make printable cards, custom signs, invitations, slides or photo recaps. |
-| `shader` | Choose and preview a photo look or recover from a rendering failure. |
-| `shader-api` | Look up drawing operations, available photo metadata, typefaces and rendering limits. |
+| `shader` | Choose, preview and enable a photo look. Read this and `shader-api` before writing or repairing a look. |
+| `shader-api` | Start a version 1 shader with the correct edit method and photo argument, then choose drawing operations. |
