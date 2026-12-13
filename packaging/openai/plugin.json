@@ -100,7 +100,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Since 3.0.0, adds event joining by invitation, trusted guest management, and photo looks for event administrators. Updates photo download size guidance and QR previews. Version 3.3.1 clarifies how uploads, moderation, and guest access work in the native plugin listing."
+        "release_notes": "Version 3.3.6 improves how the skill writes and verifies event photo looks. It starts from the closest of the four original presets, includes complete vintage and frame examples, and reports whether an event JPEG has rendered. The shared guides also clarify how uploads, moderation and guest access affect the gallery."
       }
     }
   }

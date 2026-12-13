@@ -1,6 +1,12 @@
 # Photo look drawing reference
 
-Partoska's version 1 renderer draws each JPEG on a fresh canvas. When adapting a look in the organizer's editor, preserve its version 1 declaration with `defineShader`. The optional `size` function chooses the output width and height before drawing. The required `edit` function draws the result. The default canvas matches the upright input image and starts transparent. Draw the photo explicitly, leaving space around it if the design includes a frame.
+## Start a version 1 shader
+
+1. Begin the module with `import { defineShader } from "@partoska/p6a-shader/v1"`. Use `export default defineShader({ ... })` with one object literal containing the required `edit` method. Passing a bare function to `defineShader` fails the save check.
+2. Write the method as `edit(ctx, { image })`. The first argument is the drawing context. The second is a bundle holding the actual photo in its `image` field. Use `edit(ctx, { image, meta })` if you also need capture details. Get the source width and height from `image`.
+3. The default canvas matches the upright photo and starts transparent. For a photo-sized look, call `drawImage(image, 0, 0)` on `ctx`. Pass the supplied image itself as the first argument. For example, to make a vintage print, set the context's `filter` to `sepia(45%) saturate(80%) contrast(90%)` immediately before this draw. For grain, read the pixels after the draw, adjust the buffer and write it back once.
+
+Only add the optional `size` method when the output needs different dimensions, such as a frame. It receives the input bundle directly as `size({ image })`.
 
 ## Inputs and captions
 
@@ -32,10 +38,11 @@ Each photo has a 15-second time limit and 512 MB of memory. A look can contain u
 
 | Report | What to check |
 | --- | --- |
-| `INVALID_SCRIPT` | Check the version declaration, syntax and required drawing function. |
+| `INVALID_SCRIPT` when saving | Check the version 1 import and the default export. If the definition is a bare callback, put the drawing body in the object's `edit` method. |
 | `SCRIPT_ERROR` | Inspect the reported line and message. A missing capture field or an unavailable font can explain a failure on one photo. |
 | `TIMEOUT` or `MEMORY` | Reduce full-image passes and duplicate buffers. A filter or blend can often replace a pixel loop. |
-| `REJECTED` | The renderer reports an unsupported operation. Use one of its supported drawing operations instead. |
+| `REJECTED` with “drawImage: unknown image” when rendering | Inspect the first argument to `drawImage`. Passing the entire input bundle can pass the save check and fail on the first JPEG. Extract `image` in the edit arguments and draw that exact object. The context's own canvas and a supplied sticker are also valid sources. Filters and blending can stay in place when correcting the source. |
+| Other `REJECTED` errors | Read the reported operation and use a supported drawing operation or argument. |
 | `BAD_INPUT` | The renderer could not use that photo. Check whether other photos rendered successfully before changing the look. |
 
 Use the `shader` guide to preview a correction and see how a change will affect guests.

@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +9,25 @@ from scripts import build_distributions as distributions
 
 
 class SharedSkillTest(unittest.TestCase):
+    def test_full_skill_routes_to_bundled_shader_sources(self):
+        skill = distributions.skill_files()
+
+        def linked_paths(document):
+            targets = re.findall(r"\[[^\]\n]+\]\(([^ )]+)\)", skill[document].decode())
+            return {(Path(document).parent / target).as_posix() for target in targets}
+
+        authoring = "advanced/shader-api.md"
+        self.assertIn(authoring, linked_paths("SKILL.md"))
+        sources = {
+            "advanced/shader-v1.d.ts",
+            "advanced/looks/instax.ts",
+            "advanced/looks/disposable.ts",
+            "advanced/looks/lomo.ts",
+            "advanced/looks/dashcam.ts",
+        }
+        self.assertLessEqual(sources, skill.keys())
+        self.assertLessEqual(sources, linked_paths(authoring))
+
     def test_new_guides_reach_the_intended_editions(self):
         skill = {
             "SKILL.md": (

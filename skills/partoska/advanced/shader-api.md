@@ -1,9 +1,9 @@
 # Authoring a version 1 photo look
 
-Start from the closest working preset and the [TypeScript declarations](shader-v1.d.ts).
+For a request such as “give my old car photos a vintage look,” choose a starting point by the visible effect. The [TypeScript declarations](shader-v1.d.ts) give the exact method signatures.
 
 - [Instant film](looks/instax.ts) adds a white frame and event caption.
-- [Disposable camera](looks/disposable.ts) adds warmth, grain and a date stamp.
+- [Disposable camera](looks/disposable.ts) combines warm color, grain, a vignette and a date stamp. For faded film, soften its contrast and tune the grain and corners. Omit the stamp when the user wants only a color treatment.
 - [Lomo](looks/lomo.ts) adds saturated color and a vignette.
 - [Dashcam](looks/dashcam.ts) adds a recording indicator and metadata strip.
 
@@ -16,21 +16,33 @@ Canvas-2D-like `ctx` and draws the output image. Types are removed before
 the script runs and are never checked: a type error does not fail a run, a
 runtime error does.
 
-## The shape
+## A complete vintage look
+
+For a simple color-only request, this complete shader warms the image and lowers its contrast while keeping the original dimensions.
 
 ```ts
 import { defineShader } from "@partoska/p6a-shader/v1";
 
 export default defineShader({
-  // Optional. The output canvas size, e.g. to add a frame around the photo.
-  // Called before edit(). Default: the size of the photo.
+  edit(ctx, { image }) {
+    ctx.filter = "sepia(45%) saturate(80%) contrast(90%)";
+    ctx.drawImage(image, 0, 0);
+  },
+});
+```
+
+## A complete photo frame
+
+When the border should sit outside the photo, use `size` to reserve space before `edit` draws. The [instant-film preset](looks/instax.ts) extends this pattern with a caption.
+
+```ts
+import { defineShader } from "@partoska/p6a-shader/v1";
+
+export default defineShader({
   size({ image }) {
     const border = Math.round(image.width * 0.06);
     return { width: image.width + 2 * border, height: image.height + 2 * border };
   },
-
-  // Required. Draws the output. The canvas starts transparent: draw the
-  // photo first in most cases.
   edit(ctx, { image }) {
     const border = (ctx.canvas.width - image.width) / 2;
     ctx.fillStyle = "white";
@@ -39,6 +51,8 @@ export default defineShader({
   },
 });
 ```
+
+## Module structure
 
 - **The first statement is the import.** Its path names the script API
   version (`/v1`); a script keeps working the same way for as long as the
