@@ -4,7 +4,7 @@ Start with the event name, date, place and any description returned by `event-qu
 
 ## Printable photo-sharing cards
 
-An organizer can preview a ready-made upload card with `card-gallery`. Choose a starting `design`, open the gallery once and let the organizer browse. Use these design names to match the event.
+An organizer can preview a ready-made upload card with `card-gallery-app`. Choose a starting `design`, open the gallery once and let the organizer browse. Use these design names to match the event.
 
 | Occasion | Designs |
 | --- | --- |
@@ -14,7 +14,7 @@ An organizer can preview a ready-made upload card with `card-gallery`. Choose a 
 | Weddings and formal events | `romantic` for weddings, `gold` for warm elegance, `silver` for a cooler palette, `velvet` for balls and galas |
 | Theme parties | `neon` for nightlife, `nineties` for retro parties, `hallows` for Halloween |
 
-Use `card-link` for the selected design in `pdf` or `jpg` format. Both card tools accept `single` or `business` for layout, `a4` or `letter` for paper, a background choice and a locale. Supported locales are `en`, `cs`, `sk`, `pl`, `ru`, `es`, `de`, `fr`, `it`, `nl` and `uk`. The card file link is single-use. For a reusable guest invitation, use the invitation or QR from `event-browse`.
+Use `card-link` for the selected design in `pdf` or `jpg` format. The card tools accept `single` or `business` for layout, `a4` or `letter` for paper, a background choice and a locale. Supported locales are `en`, `cs`, `sk`, `pl`, `ru`, `es`, `de`, `fr`, `it`, `nl` and `uk`. The card file link is single-use. For a reusable guest invitation, use the invitation or QR from `event-browse`.
 
 ## Custom signs, tickets and slides
 
