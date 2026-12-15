@@ -7,7 +7,7 @@ Resolve the event with `event-query` and check its audience and moderation setti
 1. Agree on the host's criteria. For a company party these might include keeping readable badges and private screens out of the gallery. For a wedding the host might want to hold identifiable pictures of children for a family member to review. Blur or repetition alone matters only if the host includes it in the rules.
 2. In a moderated event, list items in `uploaded-asc` order and select those whose `isApproved` field is false. Review one to five visible photos at a time. Record the identifier, decision and a short reason for each.
 3. Use `photo-approve` on each clear pass. It publishes immediately to the event's audience, which includes signed-out visitors with the invitation if the event is public. Leave ambiguous items and inaccessible previews pending. A video still supports a judgment about that frame only.
-4. Report how many you inspected, how many were approved and what still needs the host. Distinguish items you inspected and flagged from ones you could not see. Open `photo-gallery` on the first flagged item if the host wants to look.
+4. Report how many you inspected, how many were approved and what still needs the host. Distinguish items you inspected and flagged from ones you could not see. Open `photo-gallery-app` on the first flagged item if the host wants to look.
 
 If a moderator requests a hold on a previously approved item, set `approved` to false for that item and check the returned approval state. The file remains available to its author and moderators. Unmoderated events show uploads immediately and do not support this hold. If the service refuses a moderation change, stop and tell the host which items were affected.
 

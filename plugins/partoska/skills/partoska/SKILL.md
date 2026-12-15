@@ -4,12 +4,16 @@ description: Help people host Partoska photo events using the connected Partoska
 license: MIT
 metadata:
   author: Partoska Laboratory
-  version: "3.3.7"
+  version: "3.3.8"
 ---
 
 # Partoska events
 
 Use the connected Partoska tools for the signed-in user. Ask the user to sign in through Partoska if the connection needs attention. When the account lacks the required role, explain which action needs an organizer or moderator.
+
+## Widgets and data
+
+Tools ending in `-app` open an interactive widget for the user and give you only a short summary. Open one once per request and let the user continue in it. A widget can report what the user is looking at, such as the event, photo or card settings, so use those identifiers when they say "this one". When you need the data yourself, call the plain tool without the suffix. It returns the data and shows the user nothing.
 
 ## Find the right event
 
@@ -23,13 +27,13 @@ Use only the changes the user requested. Check the returned result before report
 - Use `event-join` with the invitation the user supplies to join as the signed-in user. For a private event, distinguish a pending request from granted access.
 - Use `event-update` to change only the requested event settings. Making an event public lets anyone with its invitation view visible media. Offer to check the gallery for sensitive photos before making it public. Sharing a QR card needs only the existing invitation.
 - Use `event-trusted` to inspect or change the trusted guest list. Confirm the scope of a domain-wide change if it is ambiguous. Adding an address or domain immediately approves matching pending requests and grants future matching guests access when they join by invitation. Removing a trust rule preserves access already granted.
-- Use `event-browse` for the event's invitation and QR preview. Use `card-gallery` to preview a printable card. Use `event-qr-link` or `card-link` when the user wants the corresponding file. Use the actual invitation and QR returned for that event.
+- Use `event-browse-app` to show the event's invitation and QR code. Use `card-gallery-app` to preview a printable card. Use `event-qr-link` or `card-link` when the user wants the corresponding file. Use the actual invitation and QR returned for that event.
 
 ## Upload, browse and review
 
-Use `photo-picker` to open the upload control for the selected event. Let the user choose and send the media. Opening the picker alone leaves the gallery as it was. In an unmoderated event guests can see a new upload immediately. In a moderated event the upload awaits approval.
+Use `photo-upload-app` to open the upload control for the selected event. Let the user choose and send the media. Opening the picker alone leaves the gallery as it was. In an unmoderated event guests can see a new upload immediately. In a moderated event the upload awaits approval.
 
-Use `photo-list` to identify items and `photo-gallery` to open a gallery for the user. Open it once and let the user navigate. A gallery the user can browse may show the assistant only metadata. Judge an image only when its visual content is available to you. If needed, ask the user to share the relevant photo in the conversation. Leave unseen or borderline items pending, and tell the user which items you could assess. A still preview cannot establish what happens throughout a video.
+Use `photo-gallery-app` to open a gallery for the user, on a photo from `photo-list` or on the first photo. Open it once and let the user navigate. The gallery shows the images to the user, not to you. Judge an image only when its visual content is available to you. If needed, ask the user to share the relevant photo in the conversation. Leave unseen or borderline items pending, and tell the user which items you could assess. A still preview cannot establish what happens throughout a video.
 
 Agree on moderation criteria before reviewing. For an explicit request to approve a particular upload, use `photo-approve` with its exact event and photo identifiers. Approval publishes the item to the event's audience. In a public event that includes signed-out visitors with the invitation. Putting an approved item back on hold hides it from other guests and preserves it for its author and moderators. Approve an entire pending queue without reviewing the contents only when the user explicitly requests that action. Report what changed and which items still need a decision.
 
