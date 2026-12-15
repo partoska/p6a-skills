@@ -100,7 +100,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Version 3.3.6 improves how the skill writes and verifies event photo looks. It starts from the closest of the four original presets, includes complete vintage and frame examples, and reports whether an event JPEG has rendered. The shared guides also clarify how uploads, moderation and guest access affect the gallery."
+        "release_notes": "Version 3.3.7 lets photo looks show the event's invite link and its QR code, with a complete QR corner example. The drawing guides now list the accepted font families, filter and shadow limits, and the soft time limit of photo look scripts."
       }
     }
   }

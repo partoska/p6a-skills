@@ -12,6 +12,7 @@ Before writing a new look, read **Start a version 1 shader** in the `shader-api`
 | Instant film | Give the photo a white border and a deeper lower margin. Put the event name in that margin, measure long names, and leave the margin blank when the name is missing. |
 | Disposable camera | Warm the flash colors, add fine grain and darken the corners gently. Set the orange date stamp from the camera's capture date and omit it when that date is unknown. |
 | Lomo | Combine saturated, cross-processed color with soft edges and a stronger vignette. Check that the corners still retain detail on an evening shot. |
+| Event QR code | Put the event's QR code, the `qr` sticker, on a light panel in a corner or in a frame's margin so guests can scan their way to the gallery. Size it to at least 15 percent of the shorter side and leave it out when the event has no invite link. |
 | Dashcam | Use cool contrast, a small recording dot and a readable time strip. Include location only when the organizer wants it visible to guests and the photo supplies it. Leave absent readings out. |
 
 Try portrait and landscape samples and one with no capture details. Use the organizer's **Event administration → Look** preview to check the crop, caption and contrast.

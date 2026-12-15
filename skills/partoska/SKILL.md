@@ -4,7 +4,7 @@ description: Help people host Partoska photo events using the connected Partoska
 license: MIT
 metadata:
   author: Partoska Laboratory
-  version: "3.3.6"
+  version: "3.3.7"
 ---
 
 # Partoska events

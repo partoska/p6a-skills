@@ -1,5 +1,5 @@
 // Dashcam: a cool, contrasty frame with a recording dot and a strip of
-// time, place and speed. What the photo does not record is left out.
+// date, time, GPS position and speed. What the photo does not record is left out.
 import { defineShader } from "@partoska/p6a-shader/v1";
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -51,8 +51,6 @@ export default defineShader({
     }
     if (meta.gps) {
       parts.push(meta.gps.text);
-    } else if (typeof meta.extra.place === "string" && meta.extra.place) {
-      parts.push(meta.extra.place);
     }
     if (meta.gps?.speedKmh != null) {
       parts.push(Math.round(meta.gps.speedKmh) + " km/h");

@@ -52,6 +52,32 @@ export default defineShader({
 });
 ```
 
+## A complete event QR corner
+
+When the event has an invite link, Partoska passes its QR code as the sticker `qr`. Check for it, lay a light panel down, because the code's background is transparent, and scale the code to the photo.
+
+```ts
+import { defineShader } from "@partoska/p6a-shader/v1";
+
+export default defineShader({
+  edit(ctx, { image, sticker, stickerNames }) {
+    ctx.drawImage(image, 0, 0);
+    if (!stickerNames.includes("qr")) {
+      return;
+    }
+    const short = Math.min(image.width, image.height);
+    const side = Math.round(short * 0.2);
+    const x = image.width - side - Math.round(short * 0.03);
+    const y = image.height - side - Math.round(short * 0.03);
+    ctx.fillStyle = "white";
+    ctx.beginPath();
+    ctx.roundRect(x, y, side, side, side * 0.06);
+    ctx.fill();
+    ctx.drawImage(sticker("qr"), x, y, side, side);
+  },
+});
+```
+
 ## Module structure
 
 - **The first statement is the import.** Its path names the script API
@@ -78,6 +104,13 @@ export default defineShader({
 | `meta` | The photo's metadata, frozen. See below. |
 | `sticker(name)` | A sticker the app provides, `{ width, height }`, a `drawImage` source. Throws for an unknown name. |
 | `stickerNames` | The names `sticker()` accepts. |
+| `fontNames` | The font families `ctx.font` accepts: the app's, then `sans-serif`, `serif` and `monospace`. |
+
+### Partoska stickers
+
+| Name | What it is |
+|---|---|
+| `qr` | The event's QR code for `meta.extra.link`: 512 × 512 px, black rounded modules on a **transparent** background, its 4-module quiet zone included. First in `stickerNames` when the event has a link; absent otherwise. Draw a light panel behind it and scale it with `drawImage(sticker("qr"), x, y, side, side)`; keep `side` at 15% of the photo's shorter side or more so it scans. |
 
 ## Globals
 
@@ -110,7 +143,8 @@ meta = {
               direction: 271.5, directionRef: "true", timeUtc: "2026-06-14T17:42:10Z",
               text: "50.08676° N, 14.42667° E" },  // null unless the app allows location
   author:   { artist: "…", copyright: "…", description: "…" },
-  extra:    { event: "…", date: "…", place: "…" },  // whatever the app adds; {} when nothing
+  extra:    { event: "…", date: "2026-06-14", link: "https://go.partoska.com/i/…" },
+            // Partoska's: the event's name, start date and invite link, each only when known
 }
 ```
 
@@ -151,17 +185,23 @@ or build the text from `meta.taken.year`, `.month`, `.day` and so on.
 `shadowBlur` (≤ 100), `shadowColor`, `shadowOffsetX/Y`,
 `imageSmoothingEnabled`, `imageSmoothingQuality` and `filter`.
 
-`filter` takes space-separated `blur(Npx)` (N ≤ 50), `grayscale()`, `sepia()`,
-`invert()`, `opacity()`, `saturate()`, `brightness()`, `contrast()`,
-`hue-rotate(Ndeg)`, or `none`. It applies to the drawing calls that follow:
-`ctx.filter = "grayscale(100%)"; ctx.drawImage(image, 0, 0)` is the fastest
-grayscale.
+`filter` takes up to 5 space-separated functions: `blur(Npx)` (N ≤ 50, one
+blur at most), `grayscale()`, `sepia()`, `invert()`, `opacity()`,
+`saturate()`, `brightness()`, `contrast()`, `hue-rotate(Ndeg)`; or `none`. It
+applies to the drawing calls that follow: `ctx.filter = "grayscale(100%)";
+ctx.drawImage(image, 0, 0)` is the fastest grayscale.
+
+One drawing call cannot use a shadow and a filter together: while `filter`
+is not `none`, keep `shadowBlur`, `shadowOffsetX` and `shadowOffsetY` at 0
+(set them in `save()` … `restore()` for the shadowed calls).
 
 ## Fonts
 
 `font` is `[style] [weight] <size>px <family>[, <family>...]`. For example,
-use `"bold 48px DejaVu Sans"` or `"italic 32px DejaVu Serif"`. The
-[drawing reference](../references/shader-api.md) lists the available families.
+use `"bold 48px DejaVu Sans"` or `"italic 32px DejaVu Serif"`. Every family
+must be in `fontNames`; the [drawing reference](../references/shader-api.md)
+lists Partoska's. Sizes may be fractional, above 0 and at most 1000px. An
+unknown family or a size out of range fails the run with `REJECTED`.
 
 ## Not supported
 
