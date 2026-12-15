@@ -6,7 +6,7 @@ Manage [Partoska.com](https://www.partoska.com) photo-sharing events from Claude
 
 The plugin acts through your signed-in Partoska account. The actions available depend on your role in the selected event.
 
-- **Send photos and videos to an event.** When you upload, `photo-picker` sends the selected file to Partoska. In an unmoderated event, guests can see it immediately. In a moderated event, it stays pending until approved.
+- **Send photos and videos to an event.** When you upload, `photo-upload` sends the selected file to Partoska. In an unmoderated event, guests can see it immediately. In a moderated event, it stays pending until approved.
 - **Publish or hide a guest upload.** A moderator can use `photo-approve` to publish an upload in the event gallery. In a public event, anyone with the invite link can see it, including visitors who are signed out. Putting it back on hold hides it from other guests and keeps the file available to its author and moderators.
 - **Change who can see the gallery.** An organizer can use `event-update` to make an event public or private and turn upload moderation on or off. Making it public lets people with the invite link view the gallery without signing in. Moderation determines whether new uploads need approval before other guests see them.
 - **Join an event and change guest access.** `event-join` uses an invitation to join or request access for the signed-in user. An organizer can use `event-trusted` to add or remove a trusted email address or domain. Adding an entry immediately approves matching pending requests and lets future matching guests join a private event by invitation. Removing the entry deletes that trust rule. Guests who already gained access keep it.

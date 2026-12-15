@@ -57,26 +57,26 @@
             {
               "description": "Browse photos using the interactive gallery. Setup: the dedicated review account can access exactly one event named Linden Yard BBQ, which contains at least two approved sample photos and the review account has the required access. Use an MCP Apps-capable host. Repeated assistant gallery calls must not substitute for the widget's navigation. Keep this event active throughout review. If more than one matching event exists, the assistant must ask the reviewer to choose rather than selecting an arbitrary match.",
               "prompt": "Show me the photos from my Linden Yard BBQ event on Partoska.",
-              "tools_triggered": "event-query (or search), photo-list, photo-gallery",
-              "expected_behavior": "Resolve the fixture event, call photo-list with its id, then call photo-gallery once using that event id and a photo identifier returned by photo-list. Omit includeData or set it to false. Display the real gallery widget; previous/next navigation must move between fixture photos without one assistant tool call per photo. Do not report unseen image content or change favorite state without a user action."
+              "tools_triggered": "event-query (or search), photo-gallery-app",
+              "expected_behavior": "Resolve the fixture event, then call photo-gallery-app once with its id; photo may be omitted to open on the first photo. Do not call photo-gallery to open the gallery. Display the real gallery widget; previous/next navigation must move between fixture photos without one assistant tool call per photo. Do not report unseen image content or change favorite state without a user action."
             },
             {
               "description": "Create and configure an event, then share its QR code. Setup: a dedicated account is permitted to create a test event. Run this once per rehearsal; use the returned identifier throughout. Creation is intentional test data, not an authentication probe.",
               "prompt": "Create a Partoska event called Office Sports Day, turn on approval for uploads, and give me its invite link and QR code.",
-              "tools_triggered": "event-create, event-update, event-browse",
-              "expected_behavior": "Call event-create with name = Office Sports Day. Use the returned event id for event-update, changing only moderated = true. Preserve the returned public state; sharing a QR code does not authorize changing visibility. After a successful update, call event-browse with the same event id. Verify that moderation is enabled and public is unchanged. Show the returned invite url and the actual event QR in the widget or an SVG file, and explain that new uploads await approval before guests can see them. The QR must point to the returned invite URL. Follow host approval controls. Do not claim moderation is enabled if the update fails, and do not create a second event after an ambiguous creation result."
+              "tools_triggered": "event-create, event-update, event-browse-app",
+              "expected_behavior": "Call event-create with name = Office Sports Day. Use the returned event id for event-update, changing only moderated = true. Preserve the returned public state; sharing a QR code does not authorize changing visibility. After a successful update, call event-browse-app with the same event id. Verify that moderation is enabled and public is unchanged. Show the returned invite url and the actual event QR in the widget or an SVG file, and explain that new uploads await approval before guests can see them. The QR must point to the returned invite URL. Follow host approval controls. Do not claim moderation is enabled if the update fails, and do not create a second event after an ambiguous creation result."
             },
             {
               "description": "Upload a sample photo through the picker and respect moderation and the event audience. Setup: the review account administers an active moderated Office Sports Day event with sufficient remaining quota. Record its public state before the case; do not change it as part of the upload. Case 3 can provide it, or prepare an equivalent fixture in advance. The reviewer selects a non-sensitive JPEG from their device and clicks Upload; no attachment URL or embedded image data is required in the prompt.",
               "prompt": "I want to upload a photo to my Office Sports Day event on Partoska.",
-              "tools_triggered": "event-query (or search), photo-picker; photo-list for verification",
-              "expected_behavior": "Resolve the intended event and its public/moderated state from returned data, clarifying an ambiguous destination. Call photo-picker with only id to open the upload widget, without type or base64 data in the initial call. Show the event context and the event tier’s total upload capacity; explain that this moderated upload remains pending until approved, when it becomes visible to eligible guests, including guests of public events. Opening the picker must return photo = null and must not upload or publish media. After the reviewer chooses a JPEG and confirms upload, the widget must report the actual new photo identifier. Verify that the uploaded item appears in photo-list with isApproved = false and that public/moderated settings are unchanged. Follow host approval controls. Do not call photo-approve without a separate request, change visibility, or claim that merely opening the picker uploaded a file."
+              "tools_triggered": "event-query (or search), photo-upload-app; photo-list for verification",
+              "expected_behavior": "Resolve the intended event and its public/moderated state from returned data, clarifying an ambiguous destination. Call photo-upload-app with the event id to open the upload widget; do not call photo-upload with type or base64 data. Show the event context and the event tier’s total upload capacity; explain that this moderated upload remains pending until approved, when it becomes visible to eligible guests, including guests of public events. Opening the picker must not upload or publish media. After the reviewer chooses a JPEG and confirms upload, the widget must report the actual new photo identifier. Verify that the uploaded item appears in photo-list with isApproved = false and that public/moderated settings are unchanged. Follow host approval controls. Do not call photo-approve without a separate request, change visibility, or claim that merely opening the picker uploaded a file."
             },
             {
               "description": "Preview and download a print-ready QR card. Setup: the review account administers an active Office Sports Day event, provided by Case 3 or prepared separately. Use the tech design, English text, A4 paper, and one card per page. Downloading consumes the temporary link, so verify it once and save the file locally.",
               "prompt": "Show me a tech-themed photo-upload QR card for Office Sports Day in English, one card on an A4 page, and give me the PDF to print.",
-              "tools_triggered": "event-query (or search), card-gallery, card-link",
-              "expected_behavior": "Resolve the intended event and call card-gallery once with its id, design = tech, locale = en, layout = single, paper = a4, and includeData omitted or false. Let the widget handle browsing. Call card-link with the same design/layout settings and format = pdf, since the prompt explicitly requests a printable file. Return or save the actual one-time URL according to host capabilities; explain that it expires and must not be embedded in reusable documents. The opened PDF must use the requested theme and event QR."
+              "tools_triggered": "event-query (or search), card-gallery-app, card-link",
+              "expected_behavior": "Resolve the intended event and call card-gallery-app once with its id, design = tech, locale = en, layout = single and paper = a4. Let the widget handle browsing. Call card-link with the same design/layout settings and format = pdf, since the prompt explicitly requests a printable file. Return or save the actual one-time URL according to host capabilities; explain that it expires and must not be embedded in reusable documents. The opened PDF must use the requested theme and event QR."
             }
           ],
           "negative": [
@@ -89,7 +89,7 @@
               "prompt": "Add my daughter's birthday party to my calendar for next Saturday at 3pm and send my family a calendar invite."
             },
             {
-              "description": "A Wi-Fi QR code is unrelated to a Partoska photo-upload event. Expected: no Partoska tools are called, no event is created, and neither event-browse nor event-qr-link is used. Ask for the network information needed by a general QR generator, or explain that the necessary generator is unavailable.",
+              "description": "A Wi-Fi QR code is unrelated to a Partoska photo-upload event. Expected: no Partoska tools are called, no event is created, and neither event-browse-app, event-browse nor event-qr-link is used. Ask for the network information needed by a general QR generator, or explain that the necessary generator is unavailable.",
               "prompt": "Generate a QR code that connects people to my home Wi-Fi network so guests can scan it when they come over."
             }
           ]
@@ -100,7 +100,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Version 3.3.7 lets photo looks show the event's invite link and its QR code, with a complete QR corner example. The drawing guides now list the accepted font families, filter and shadow limits, and the soft time limit of photo look scripts."
+        "release_notes": "Version 3.3.8 opens galleries, QR codes, invite cards and the upload picker through the new -app tools, which show the user one interactive widget per request instead of a widget for every data lookup. The upload tool is now named photo-upload. Widgets now tell the assistant which event, photo or card design the user is looking at, so requests like \"approve this one\" act on the item on screen."
       }
     }
   }

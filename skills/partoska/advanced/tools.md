@@ -12,9 +12,9 @@ Connect the Partoska MCP server at `https://api.partoska.com/mcp/v1` through the
 
 ## Galleries and uploads
 
-`photo-list`, `photo-gallery`, `photo-picker` and `photo-link` require guest access on a public event and contributor access on a private one. In the photo gallery, `isFavorite` and `favorites` describe the photo. `isEventFavorite` and `eventFavorites` describe the event. For guest browsing, omit `includeData` and let the gallery handle navigation.
+The photo tools, including `photo-gallery-app` and `photo-upload-app`, require guest access on a public event and contributor access on a private one. In `photo-gallery`, `isFavorite` and `favorites` describe the photo. `isEventFavorite` and `eventFavorites` describe the event. For guest browsing, open `photo-gallery-app` and let the widget handle navigation. Its `photo` is optional and defaults to the first photo.
 
-With just an event `id`, `photo-picker` opens the upload control and returns event context, `allowVideo`, `quota` and a null `photo`. Its `previous` and `next` fields navigate the events the user may upload to. When the client supports an upload control, let the user choose files there. In a client with file handling but no widget, a requested upload can use `id`, a supported `type` and the file as a base64 data URL in `data`. Supported types are `image/jpeg`, `video/mp4` and `video/quicktime`. Transfer the payload directly from code. Check for the returned photo identifier before reporting success.
+`photo-upload-app` opens the upload control for an event `id` and uploads nothing itself. With just an `id`, `photo-upload` returns event context, `allowVideo`, `quota` and a null `photo`. Its `previous` and `next` fields navigate the events the user may upload to. When the client shows widgets, let the user choose files in `photo-upload-app`. In a client with file handling but no widget, a requested upload can call `photo-upload` with `id`, a supported `type` and the file as a base64 data URL in `data`. Supported types are `image/jpeg`, `video/mp4` and `video/quicktime`. Transfer the payload directly from code. Check for the returned photo identifier before reporting success.
 
 The picker's `quota` is the event tier's total capacity in raw bytes. The service also checks remaining event capacity and the user's quota. The encoded upload request must be smaller than 10,000,000 bytes, allowing slightly less than 7.5 MB of raw data after base64 and request overhead.
 
@@ -22,6 +22,6 @@ The picker's `quota` is the event tier's total capacity in raw bytes. The servic
 
 ## QR cards and photo looks
 
-`event-browse` returns the invitation and inline SVG in `qrCode`, plus `previous` and `next` event IDs. `card-gallery` and `card-link` accept the design and layout options listed in the [design guide](../references/design.md). Leave `includeData` off when opening the card widget. For handling expiring file links, use [Media previews and originals](media.md).
+`event-browse` returns the invitation and inline SVG in `qrCode`, plus `previous` and `next` event IDs. `event-browse-app` shows the same event to the user. `card-gallery-app`, `card-gallery` and `card-link` accept the design and layout options listed in the [design guide](../references/design.md). `card-gallery-app` opens the card widget. Call `card-gallery` with `includeData = true` only to inspect the rendered card yourself. For handling expiring file links, use [Media previews and originals](media.md).
 
 `event-shader` returns `enabled`, the saved `shader`, JPEG `progress`, grouped `errors` and the event's `extra` metadata. The saved shader includes its ID, version, source and creation time, or is null. Errors specify code, message, line and the number of affected photos. A call can save `code` and set `enabled` together. Follow the [photo look guide](../references/shader.md) before applying a change that affects guests.
