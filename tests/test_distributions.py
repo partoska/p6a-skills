@@ -1,3 +1,4 @@
+import json
 import re
 import tempfile
 import unittest
@@ -68,3 +69,9 @@ class SharedSkillTest(unittest.TestCase):
                         for name in archive.namelist() if name.startswith(prefix)
                     }
                     self.assertEqual(files, skill)
+
+
+class ListingTest(unittest.TestCase):
+    def test_short_description_fits_openai_subtitle_limit(self):
+        listing = json.loads((distributions.PACKAGING / "listing.json").read_bytes())
+        self.assertLessEqual(len(listing["shortDescription"]), 30)
