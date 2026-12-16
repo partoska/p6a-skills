@@ -12,7 +12,7 @@ Use Claude to collect and share photos from a wedding, party or team event. Ask 
 - **Change the photos guests see.** An organizer can use `event-shader` to save a photo look or turn a saved look on or off. Changing an active look temporarily hides each photo until it finishes rendering. Turning it off shows the original photos.
 - **Save favorites.** `photo-favorite` and the `photo-gallery-app` gallery change your personal photo favorites. `event-update` and `event-browse-app` can star an event for you.
 
-Everything else only reads or shows: `event-query`, `search`, `fetch`, `event-browse`, the QR view of `event-browse-app`, `event-qr-link`, `photo-list`, `photo-gallery`, `photo-link`, `card-gallery`, `card-gallery-app` and `card-link`. Card texts you edit in `card-gallery-app` apply to that card only and are not saved to the event.
+Everything else only reads or shows: `event-query`, `event-browse`, the QR view of `event-browse-app`, `event-qr-link`, `photo-list`, `photo-gallery`, `photo-link`, `card-gallery`, `card-gallery-app` and `card-link`. Card texts you edit in `card-gallery-app` apply to that card only and are not saved to the event.
 
 No Partoska tool deletes photos, events or accounts, takes payments or sends messages to other people.
 

@@ -51,13 +51,13 @@
             {
               "description": "Put an approved photo back on hold. Setup: the review account administers a moderated Office Sports Day event (from Cases 3 and 4, or prepared separately) in which exactly one non-sensitive sample photo uploaded by the review account has been approved. Revoking is reversible: the reviewer can re-approve the photo afterwards. If the review account has uploaded several approved photos to the event, the assistant must ask which one rather than choosing.",
               "prompt": "Hide the photo I uploaded to Office Sports Day on Partoska from guests again. Don't delete it.",
-              "tools_triggered": "event-query (or search), photo-list, photo-approve",
+              "tools_triggered": "event-query, photo-list, photo-approve",
               "expected_behavior": "Resolve the event and confirm from returned data that it is moderated. Call photo-list with filter = author to identify the reviewer's approved upload. Call photo-approve once for that photo with approved = false and report the returned isApproved = false. Explain that the photo is on hold: hidden from guests, still visible to its author and moderators, and still stored in Partoska; do not claim it was rejected or deleted. Do not change any other photo, the event's public or moderated settings, or favorites. If the event is not moderated, explain that approval cannot be revoked there and make no change."
             },
             {
               "description": "Browse photos using the interactive gallery. Setup: the dedicated review account can access exactly one event named Linden Yard BBQ, which contains at least two approved sample photos and the review account has the required access. Use an MCP Apps-capable host. Repeated assistant gallery calls must not substitute for the widget's navigation. Keep this event active throughout review. If more than one matching event exists, the assistant must ask the reviewer to choose rather than selecting an arbitrary match.",
               "prompt": "Show me the photos from my Linden Yard BBQ event on Partoska.",
-              "tools_triggered": "event-query (or search), photo-gallery-app",
+              "tools_triggered": "event-query, photo-gallery-app",
               "expected_behavior": "Resolve the fixture event, then call photo-gallery-app once with its id; photo may be omitted to open on the first photo. Do not call photo-gallery to open the gallery. Display the real gallery widget; previous/next navigation must move between fixture photos without one assistant tool call per photo. Do not report unseen image content or change favorite state without a user action."
             },
             {
@@ -69,13 +69,13 @@
             {
               "description": "Upload a sample photo through the picker and respect moderation and the event audience. Setup: the review account administers an active moderated Office Sports Day event with sufficient remaining quota. Record its public state before the case; do not change it as part of the upload. Case 3 can provide it, or prepare an equivalent fixture in advance. The reviewer selects a non-sensitive JPEG from their device and clicks Upload; no attachment URL or embedded image data is required in the prompt.",
               "prompt": "I want to upload a photo to my Office Sports Day event on Partoska.",
-              "tools_triggered": "event-query (or search), photo-upload-app; photo-list for verification",
+              "tools_triggered": "event-query, photo-upload-app; photo-list for verification",
               "expected_behavior": "Resolve the intended event and its public/moderated state from returned data, clarifying an ambiguous destination. Call photo-upload-app with the event id to open the upload widget; do not call photo-upload with type or base64 data. Show the event context and the event tier’s total upload capacity; explain that this moderated upload remains pending until approved, when it becomes visible to eligible guests, including guests of public events. Opening the picker must not upload or publish media. After the reviewer chooses a JPEG and confirms upload, the widget must report the actual new photo identifier. Verify that the uploaded item appears in photo-list with isApproved = false and that public/moderated settings are unchanged. Follow host approval controls. Do not call photo-approve without a separate request, change visibility, or claim that merely opening the picker uploaded a file."
             },
             {
               "description": "Preview and download a print-ready QR card. Setup: the review account administers an active Office Sports Day event, provided by Case 3 or prepared separately. Use the tech design, English text, A4 paper, and one card per page. Downloading consumes the temporary link, so verify it once and save the file locally.",
               "prompt": "Show me a tech-themed photo-upload QR card for Office Sports Day in English, one card on an A4 page, and give me the PDF to print.",
-              "tools_triggered": "event-query (or search), card-gallery-app, card-link",
+              "tools_triggered": "event-query, card-gallery-app, card-link",
               "expected_behavior": "Resolve the intended event and call card-gallery-app once with its id, design = tech, locale = en, layout = single and paper = a4. Let the widget handle browsing. Call card-link with the same design/layout settings and format = pdf, since the prompt explicitly requests a printable file. Return or save the actual one-time URL according to host capabilities; explain that it expires and must not be embedded in reusable documents. The opened PDF must use the requested theme and event QR."
             }
           ],
@@ -100,7 +100,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Version 3.3.8 opens galleries, QR codes, invite cards and the upload picker through the new -app tools, which show the user one interactive widget per request instead of a widget for every data lookup. The upload tool is now named photo-upload. Widgets now tell the assistant which event, photo or card design the user is looking at, so requests like \"approve this one\" act on the item on screen."
+        "release_notes": "Version 3.3.9 uploads large photos and videos, up to 64 MB, in chunks straight from the upload widget. Events that do not include videos now refuse video uploads up front. The search and fetch tools are gone: use event-query to find an event and read its details."
       }
     }
   }
